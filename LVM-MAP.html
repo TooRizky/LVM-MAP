@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mapping Merchant — Cab. Green Ville 16500</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS — MANDIRI PALETTE
+═══════════════════════════════════════ */
+:root {
+  --yellow:       #F5A623;
+  --yellow-lt:    #FFD166;
+  --yellow-dk:    #D4880A;
+  --navy:         #002654;
+  --navy-mid:     #003D7A;
+  --navy-bright:  #1565C0;
+  --blue-lt:      #0085D2;
+
+  --bg:           #EBF0F9;
+  --bg2:          #DDE5F5;
+  --surface:      #FFFFFF;
+  --surface-2:    #F7FAFF;
+  --border:       rgba(0,55,120,0.10);
+  --border-md:    rgba(0,55,120,0.18);
+  --text:         #0B1E3D;
+  --text-2:       #3D5278;
+  --muted:        #7A90B8;
+  --muted-lt:     #B0C0DC;
+
+  /* Kawasan accent colors */
+  --kA: #2563EB;
+  --kB: #7C3AED;
+  --kC: #EA580C;
+  --kD: #16A34A;
+  --kE: #0891B2;
+  --kF: #DB2777;
+
+  /* Radius */
+  --r:    16px;
+  --r-sm: 10px;
+  --r-xs: 7px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 8px rgba(0,55,120,0.07);
+  --shadow:     0 4px 20px rgba(0,55,120,0.10);
+  --shadow-md:  0 8px 32px rgba(0,55,120,0.15);
+  --shadow-lg:  0 16px 48px rgba(0,55,120,0.20);
+
+  /* Layout */
+  --nav-h: 72px;
+  --header-h: auto;
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: var(--nav-h);
+  overscroll-behavior-y: contain;
+}
+button { font-family: inherit; }
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.app-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  box-shadow: 0 4px 24px rgba(0,20,70,0.35);
+}
+
+/* Geometric pattern overlay */
+.app-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(245,166,35,0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(21,101,192,0.15) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hdr-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px 10px;
+  position: relative; z-index: 1;
+}
+
+.hdr-brand {
+  display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0;
+}
+
+.hdr-logo {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dk));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; color: var(--navy);
+  letter-spacing: -0.5px; box-shadow: 0 2px 10px rgba(245,166,35,0.45);
+}
+
+.hdr-text { min-width: 0; }
+.hdr-title {
+  font-size: 14px; font-weight: 800; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: -0.3px;
+}
+.hdr-sub { font-size: 10px; color: rgba(255,255,255,0.5); font-weight: 500; margin-top: 1px; }
+
+.hdr-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+.hdr-pill {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px; padding: 4px 11px;
+  font-size: 11px; font-weight: 700; color: #fff;
+}
+
+.btn-sync {
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 12px; border-radius: var(--r-xs);
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: background 0.18s;
+}
+.btn-sync:hover { background: rgba(255,255,255,0.18); }
+.btn-sync:disabled { opacity: 0.45; cursor: default; }
+
+/* Sync dot */
+.sync-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4ade80; flex-shrink: 0;
+}
+.sync-dot.offline { background: #f87171; }
+.sync-dot.syncing { background: var(--yellow); animation: pulse-dot 0.7s infinite alternate; }
+@keyframes pulse-dot { from { opacity: 0.3; } to { opacity: 1; } }
+
+/* Search bar */
+.hdr-search {
+  padding: 0 14px 12px;
+  display: flex; gap: 8px; align-items: center;
+  position: relative; z-index: 1;
+}
+.search-wrap { flex: 1; position: relative; }
+.search-wrap input {
+  width: 100%; padding: 9px 12px 9px 36px;
+  border-radius: var(--r-sm); border: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff; font-family: inherit; font-size: 13px; outline: none;
+  transition: background 0.2s;
+}
+.search-wrap input:focus { background: rgba(255,255,255,0.20); }
+.search-wrap input::placeholder { color: rgba(255,255,255,0.40); }
+.search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: 0.5; pointer-events: none; }
+.btn-filter-hdr {
+  display: flex; align-items: center; gap: 5px;
+  padding: 9px 13px; border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.12); border: none;
+  color: #fff; font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: background 0.18s;
+}
+.btn-filter-hdr:hover { background: rgba(255,255,255,0.20); }
+.btn-filter-hdr.active { background: var(--yellow); color: var(--navy); }
+
+/* Kawasan quick tabs */
+.kaw-tabs {
+  background: rgba(0,0,0,0.15);
+  padding: 0 12px 10px;
+  display: flex; gap: 6px; overflow-x: auto;
+  scrollbar-width: none; position: relative; z-index: 1;
+}
+.kaw-tabs::-webkit-scrollbar { display: none; }
+.kaw-tab {
+  flex-shrink: 0; padding: 5px 14px; border-radius: 20px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s;
+  background: transparent; color: rgba(255,255,255,0.60);
+}
+.kaw-tab.active { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+
+/* ═══════════════════════════════════════
+   SYNC & FILTER PANEL
+═══════════════════════════════════════ */
+.sync-bar {
+  padding: 10px 16px; font-size: 12px; font-weight: 600;
+  display: none; align-items: center; gap: 8px;
+  background: #f0fdf4; border-bottom: 1px solid #bbf7d0; color: #166534;
+}
+.sync-bar.show { display: flex; }
+.sync-bar.error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.sync-bar.loading { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+
+.filter-panel {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 14px 16px; display: none;
+  animation: slideDown 0.22s ease-out;
+}
+.filter-panel.open { display: block; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+.filter-label {
+  font-size: 9px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip {
+  padding: 5px 13px; border-radius: 20px;
+  border: 1.5px solid var(--border-md);
+  font-size: 11px; font-weight: 600;
+  cursor: pointer; background: var(--surface); color: var(--text-2);
+  transition: all 0.15s; user-select: none;
+}
+.chip.active { border-color: var(--navy-mid); background: var(--navy-mid); color: #fff; }
+.filter-selects { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-sel {
+  flex: 1; min-width: 130px; padding: 8px 10px;
+  border-radius: var(--r-xs); border: 1.5px solid var(--border-md);
+  font-family: inherit; font-size: 12px; color: var(--text);
+  background: var(--surface); outline: none;
+}
+
+/* ═══════════════════════════════════════
+   STATS STRIP
+═══════════════════════════════════════ */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.stat-cell {
+  padding: 10px 4px; text-align: center;
+  border-right: 1px solid var(--border); position: relative;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-size: 20px; font-weight: 900;
+  color: var(--navy-mid); line-height: 1;
+  letter-spacing: -0.5px;
+}
+.stat-lbl {
+  font-size: 8px; color: var(--muted); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px;
+}
+
+/* ═══════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════ */
+.page { display: none; animation: pageFade 0.25s ease; }
+.page.active { display: block; }
+@keyframes pageFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+
+/* Hero */
+.dash-hero {
+  background: linear-gradient(145deg, var(--navy) 0%, var(--navy-bright) 100%);
+  padding: 20px 16px 22px; position: relative; overflow: hidden;
+}
+.dash-hero::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(245,166,35,0.10);
+}
+.dash-hero::after {
+  content: '';
+  position: absolute; bottom: -60px; right: 30px;
+  width: 130px; height: 130px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+.hero-greeting { color: #fff; }
+.hero-greeting h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+.hero-greeting p { font-size: 11px; opacity: 0.6; margin-top: 2px; font-weight: 500; }
+.hero-badge {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 11px; font-weight: 700; color: var(--yellow);
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  position: relative; z-index: 1;
+}
+.hs {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 11px 6px;
+  text-align: center; backdrop-filter: blur(8px);
+  transition: background 0.18s;
+}
+.hs:hover { background: rgba(255,255,255,0.14); }
+.hs-n {
+  font-size: 22px; font-weight: 900; color: #fff;
+  line-height: 1; letter-spacing: -1px;
+}
+.hs-l {
+  font-size: 8px; color: rgba(255,255,255,0.60);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.4px; margin-top: 3px;
+}
+
+/* Denah Kawasan */
+.denah-section {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  margin-top: 0;
+}
+.section-title-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 8px;
+}
+.section-title {
+  font-size: 13px; font-weight: 800; color: var(--navy-mid);
+  display: flex; align-items: center; gap: 6px;
+}
+.section-hint { font-size: 10px; color: var(--muted); font-weight: 500; }
+
+.denah-scroll { overflow-x: auto; padding: 2px 0 10px; }
+.denah-canvas {
+  position: relative; width: 100%; min-width: 340px;
+  aspect-ratio: 5 / 3.2;
+  background: #F0F5FF;
+  background-image:
+    linear-gradient(rgba(0,55,120,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,55,120,0.06) 1px, transparent 1px);
+  background-size: 5% 5%;
+}
+
+/* Road overlays */
+.road-h { position: absolute; left: 0; right: 0; background: #CBD5E1; z-index: 1; }
+.road-v { position: absolute; top: 0; bottom: 0; background: #CBD5E1; z-index: 1; }
+
+/* Kawasan zones */
+.kw {
+  position: absolute;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 3px;
+  border-radius: 6px; cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+  user-select: none; z-index: 5;
+}
+.kw:hover { filter: brightness(1.12); transform: scale(1.04); }
+.kw:active { transform: scale(0.95); }
+.kw .ltr {
+  font-size: clamp(11px, 2.5vw, 19px); font-weight: 900;
+  color: rgba(255,255,255,0.95); text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  line-height: 1;
+}
+.kw .cnt {
+  font-size: clamp(7px, 1.5vw, 10px); font-weight: 800;
+  background: rgba(0,0,0,0.22); color: #fff;
+  border-radius: 8px; padding: 1px 6px; line-height: 1.4;
+}
+.kw.vert .ltr { writing-mode: vertical-lr; text-orientation: mixed; }
+.kw.vert .cnt { writing-mode: vertical-lr; }
+
+/* Office pin */
+.office-pin { position: absolute; display: flex; flex-direction: column; align-items: center; z-index: 20; pointer-events: none; }
+.office-icon { font-size: clamp(14px, 3vw, 22px); filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.office-lbl {
+  font-size: clamp(6px, 1.3vw, 9px); font-weight: 700;
+  background: var(--navy); color: #fff;
+  padding: 1px 6px; border-radius: 4px; white-space: nowrap; margin-top: 1px;
+}
+.taman-pin {
+  position: absolute;
+  background: rgba(255,255,255,0.90); border: 1.5px solid var(--border-md);
+  border-radius: 5px; padding: 3px 7px;
+  font-size: clamp(6px, 1.3vw, 9px); font-weight: 700;
+  color: var(--text); white-space: nowrap;
+}
+
+/* Boundary boxes */
+.boundary {
+  position: absolute; border: 2px solid rgba(15,25,50,0.40);
+  border-radius: 3px; z-index: 2; pointer-events: none;
+}
+
+/* Denah legend */
+.legend-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 8px 16px 12px;
+}
+.leg { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: var(--text-2); }
+.leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+/* Kawasan stat cards */
+.kaw-section { padding: 0 14px 16px; }
+.kaw-section-title {
+  font-size: 9px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.7px; margin: 14px 0 9px;
+}
+.kaw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kaw-card {
+  background: var(--surface); border-radius: var(--r);
+  padding: 14px 13px 12px; box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.18s;
+  position: relative; overflow: hidden;
+}
+.kaw-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  border-radius: var(--r) var(--r) 0 0;
+}
+.kaw-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.kaw-card:active { transform: scale(0.97); }
+.kaw-card-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.kaw-badge {
+  width: 33px; height: 33px; border-radius: 9px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 900; color: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+.kaw-info h4 { font-size: 12px; font-weight: 800; line-height: 1.2; }
+.kaw-info p { font-size: 9px; color: var(--muted); font-weight: 500; }
+.kaw-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.kaw-stat-box { text-align: center; background: var(--bg); border-radius: 8px; padding: 5px 2px; }
+.kaw-stat-n { font-size: 14px; font-weight: 900; line-height: 1; }
+.kaw-stat-l { font-size: 7px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+.prog { height: 4px; background: var(--bg2); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+.prog-pct { font-size: 9px; color: var(--muted); text-align: right; margin-top: 4px; font-weight: 600; }
+
+/* ═══════════════════════════════════════
+   MERCHANT LIST
+═══════════════════════════════════════ */
+.merchant-list {
+  padding: 10px 13px 20px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+
+/* Merchant card */
+.mc {
+  background: var(--surface); border-radius: var(--r);
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  overflow: hidden; cursor: pointer;
+  transition: box-shadow 0.18s, transform 0.18s;
+  position: relative;
+}
+.mc:hover { box-shadow: var(--shadow-md); }
+.mc:active { transform: scale(0.99); }
+
+/* Left kawasan accent bar */
+.mc::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 4px;
+}
+
+.mc-main { display: flex; align-items: center; gap: 12px; padding: 12px 13px 12px 17px; }
+
+.mc-avatar {
+  width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; overflow: hidden;
+}
+.mc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.mc-body { flex: 1; min-width: 0; }
+.mc-name {
+  font-size: 13px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: -0.2px;
+}
+.mc-tags { display: flex; align-items: center; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
+
+.tag-biz {
+  font-size: 9px; font-weight: 700; padding: 2px 7px;
+  border-radius: 5px;
+}
+.tag-kaw {
+  font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 5px;
+  background: var(--yellow); color: var(--navy);
+}
+.tag-mandiri {
+  font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  background: #FEF9C3; color: #854d0e;
+}
+.tag-bank-lain {
+  font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  background: #FEE2E2; color: #991b1b;
+}
+
+.mc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+.status-badge {
+  font-size: 9px; font-weight: 700;
+  padding: 3px 8px; border-radius: 20px;
+  display: flex; align-items: center; gap: 3px;
+}
+.status-dot { width: 6px; height: 6px; border-radius: 50%; }
+.mc-photo-count {
+  font-size: 9px; font-weight: 600; color: var(--muted);
+  display: flex; align-items: center; gap: 3px;
+}
+
+/* Expanded panel */
+.mc-expanded {
+  border-top: 1px solid var(--border);
+  padding: 14px 14px 14px 17px;
+  background: var(--surface-2);
+  display: none;
+  overflow: hidden;
+}
+.mc-expanded.open { display: block !important; animation: expandIn 0.22s ease; }
+@keyframes expandIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Photo grid in expanded */
+.exp-photo-title { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.exp-photo-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 12px; }
+.photo-thumb-wrap { position: relative; width: 60px; height: 60px; flex-shrink: 0; }
+.photo-thumb-wrap img {
+  width: 60px; height: 60px; border-radius: 9px; object-fit: cover;
+  border: 1.5px solid var(--border-md); cursor: pointer; display: block;
+  transition: transform 0.15s;
+}
+.photo-thumb-wrap img:hover { transform: scale(1.05); }
+.photo-del {
+  position: absolute; top: -5px; right: -5px;
+  width: 19px; height: 19px; background: #ef4444; color: #fff;
+  border-radius: 50%; font-size: 9px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: 2px solid #fff; z-index: 5;
+}
+.photo-add-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 8px 11px; background: var(--surface);
+  border: 1.5px dashed var(--border-md); border-radius: 9px;
+  cursor: pointer; font-size: 11px; font-weight: 600; color: var(--muted);
+  transition: all 0.15s;
+}
+.photo-add-btn:hover { border-color: var(--navy-mid); color: var(--navy-mid); }
+
+/* Expanded info grid */
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.exp-section-title { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 7px; }
+.exp-check-row { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; margin-bottom: 5px; }
+.exp-chk {
+  width: 17px; height: 17px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; flex-shrink: 0;
+}
+.exp-chk.yes { background: #dcfce7; color: #16a34a; }
+.exp-chk.no  { background: #f1f5f9; color: #94a3b8; }
+
+.exp-field {
+  background: var(--surface); border-radius: 9px; padding: 9px 11px;
+  border: 1.5px solid var(--border-md); margin-top: 6px;
+}
+.exp-field label { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; display: block; margin-bottom: 4px; }
+.exp-field input, .exp-field select, .exp-field textarea {
+  width: 100%; border: none; outline: none; font-family: inherit;
+  font-size: 12px; color: var(--text); background: transparent; resize: none;
+}
+
+/* Card action buttons */
+.card-btns { display: flex; gap: 7px; margin-top: 11px; }
+.btn-maps {
+  flex: 2; padding: 9px;
+  background: var(--navy-mid); color: #fff;
+  border: none; border-radius: var(--r-xs);
+  font-family: inherit; font-size: 11px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+  text-decoration: none;
+}
+.btn-save {
+  flex: 2; padding: 9px;
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dk));
+  color: var(--navy); border: none; border-radius: var(--r-xs);
+  font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer;
+}
+.btn-edit-sm {
+  flex: 1; padding: 9px;
+  background: #EEF6FF; color: var(--navy-mid);
+  border: none; border-radius: var(--r-xs);
+  font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.btn-del-sm {
+  flex: 1; padding: 9px;
+  background: #FEE2E2; color: #ef4444;
+  border: none; border-radius: var(--r-xs);
+  font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-around;
+  z-index: 200;
+  box-shadow: 0 -4px 24px rgba(0,55,120,0.10);
+  padding: 0 4px;
+}
+
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px;
+  padding: 6px 4px; border: none; background: none;
+  cursor: pointer; font-family: inherit;
+  color: var(--muted-lt); transition: color 0.18s;
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  min-height: 52px; -webkit-tap-highlight-color: transparent;
+}
+.nav-btn.active { color: var(--navy-mid); }
+.nav-icon { font-size: 22px; line-height: 1; transition: transform 0.18s; }
+.nav-btn.active .nav-icon { transform: scale(1.15); }
+.nav-indicator {
+  width: 20px; height: 3px; border-radius: 2px;
+  background: var(--yellow); margin-top: 1px;
+  opacity: 0; transition: opacity 0.18s;
+}
+.nav-btn.active .nav-indicator { opacity: 1; }
+
+/* FAB */
+.nav-fab {
+  flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--yellow), var(--yellow-dk));
+  color: var(--navy); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700; line-height: 1;
+  box-shadow: 0 4px 20px rgba(245,166,35,0.55);
+  transition: transform 0.18s, box-shadow 0.18s;
+  margin-bottom: 8px;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+.nav-fab::before {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid rgba(245,166,35,0.30);
+  animation: fab-ring 2s infinite;
+}
+@keyframes fab-ring { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 0; } }
+.nav-fab:active { transform: scale(0.92); }
+.nav-fab:hover { box-shadow: 0 6px 28px rgba(245,166,35,0.65); }
+
+/* ═══════════════════════════════════════
+   MODAL SHEETS
+═══════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,20,70,0.60);
+  backdrop-filter: blur(4px);
+  display: none; align-items: flex-end;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-sheet {
+  background: var(--surface); border-radius: 22px 22px 0 0;
+  width: 100%; max-height: 93vh; overflow-y: auto;
+  padding: 0 16px 38px;
+  animation: slideUp 0.28s cubic-bezier(0.32, 0, 0.5, 1);
+  position: relative;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.modal-handle {
+  width: 36px; height: 4px; background: #D1D5DB;
+  border-radius: 2px; margin: 12px auto 18px;
+}
+.modal-title {
+  font-size: 17px; font-weight: 800; color: var(--navy);
+  text-align: center; margin-bottom: 18px;
+  letter-spacing: -0.3px;
+}
+.modal-close {
+  position: absolute; right: 14px; top: 14px;
+  background: var(--bg); border: none; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--muted);
+  transition: background 0.18s;
+}
+.modal-close:hover { background: var(--bg2); }
+
+/* Form elements */
+.form-group { margin-bottom: 13px; }
+.form-group label {
+  display: block; font-size: 10px; font-weight: 800;
+  color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 10px 13px;
+  border: 1.5px solid var(--border-md); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(0,61,122,0.10);
+}
+
+/* Check grid */
+.form-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.form-check {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 11px; border: 1.5px solid var(--border-md);
+  border-radius: var(--r-sm); cursor: pointer;
+  font-size: 12px; font-weight: 600; transition: all 0.15s;
+  user-select: none;
+}
+.form-check.checked {
+  border-color: var(--navy-mid); background: #EEF6FF;
+  color: var(--navy-mid); font-weight: 700;
+}
+.chk-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 2px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; flex-shrink: 0;
+}
+
+.btn-submit {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-bright));
+  color: #fff; border: none; border-radius: 12px;
+  font-family: inherit; font-size: 14px; font-weight: 800;
+  cursor: pointer; margin-top: 8px;
+  box-shadow: 0 4px 16px rgba(0,61,122,0.30);
+  transition: opacity 0.18s, transform 0.18s;
+}
+.btn-submit:hover { opacity: 0.92; transform: translateY(-1px); }
+
+/* Photo upload area */
+.photo-upload-area {
+  border: 2px dashed var(--border-md); border-radius: 11px;
+  padding: 18px; text-align: center; cursor: pointer;
+  background: var(--surface-2); transition: all 0.18s;
+}
+.photo-upload-area:hover { border-color: var(--navy-mid); background: #EEF6FF; }
+.photo-upload-area .pu-icon { font-size: 30px; margin-bottom: 6px; }
+.photo-upload-area p { font-size: 12px; color: var(--muted); font-weight: 600; }
+.photo-preview-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.photo-preview-item { position: relative; width: 68px; height: 68px; }
+.photo-preview-item img {
+  width: 68px; height: 68px; border-radius: 9px;
+  object-fit: cover; border: 1.5px solid var(--border-md);
+}
+.photo-preview-item .del-pp {
+  position: absolute; top: -5px; right: -5px;
+  width: 19px; height: 19px; background: #ef4444; color: #fff;
+  border-radius: 50%; border: 2px solid #fff;
+  font-size: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+/* Setup modal sections */
+.setup-section {
+  background: var(--surface-2); border: 1px solid var(--border-md);
+  border-radius: 12px; padding: 14px; margin-bottom: 14px;
+}
+.setup-section-title {
+  font-size: 10px; font-weight: 800; color: var(--navy-mid);
+  text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.setup-section-title span { font-size: 14px; }
+.setup-badge {
+  font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+  background: var(--yellow); color: var(--navy); margin-left: auto;
+}
+.setup-info-text {
+  font-size: 11px; color: var(--text-2); line-height: 1.75; margin-bottom: 10px;
+}
+.setup-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-secondary {
+  flex: 1; min-width: 100px; padding: 10px;
+  border: 1.5px solid var(--border-md); border-radius: var(--r-xs);
+  background: var(--surface); color: var(--text-2);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.btn-secondary:hover { border-color: var(--navy-mid); color: var(--navy-mid); }
+.btn-danger { border-color: #fecaca; color: #ef4444; }
+.btn-danger:hover { border-color: #ef4444; background: #FEF2F2; }
+.btn-primary {
+  flex: 1; padding: 10px;
+  background: var(--navy-mid); color: #fff; border: none;
+  border-radius: var(--r-xs); font-family: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: opacity 0.18s;
+}
+.btn-primary:hover { opacity: 0.88; }
+
+/* Apps Script code box */
+.code-box {
+  background: #0F172A; border-radius: 11px; padding: 14px;
+  margin: 10px 0; overflow-x: auto;
+}
+.code-box-hdr {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.code-box pre {
+  font-size: 10px; color: #94A3B8; white-space: pre-wrap;
+  font-family: 'Courier New', monospace; line-height: 1.65;
+}
+.btn-copy {
+  background: var(--blue-lt); color: #fff; border: none;
+  border-radius: 6px; padding: 5px 13px;
+  font-size: 10px; font-weight: 700; cursor: pointer;
+}
+
+/* ═══════════════════════════════════════
+   CONFIRM DIALOG
+═══════════════════════════════════════ */
+.confirm-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(0,0,0,0.60);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.confirm-overlay.open { display: flex; }
+.confirm-box {
+  background: var(--surface); border-radius: 20px;
+  padding: 26px 22px; max-width: 300px; width: 100%;
+  text-align: center; box-shadow: var(--shadow-lg);
+  animation: scaleIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes scaleIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.confirm-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 9px; color: var(--text); }
+.confirm-box p { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.55; }
+.confirm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-cancel-conf {
+  padding: 12px; background: var(--bg); border: 1.5px solid var(--border-md);
+  border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn-confirm-del {
+  padding: 12px; background: #ef4444; color: #fff;
+  border: none; border-radius: 10px;
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+
+/* ═══════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════ */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.94);
+  z-index: 500; display: none;
+  align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,0.15); border: none; color: #fff;
+  font-size: 20px; width: 42px; height: 42px;
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: calc(var(--nav-h) + 14px);
+  left: 50%; transform: translateX(-50%) translateY(16px);
+  background: var(--text); color: #fff;
+  padding: 10px 22px; border-radius: 22px;
+  font-size: 12px; font-weight: 700;
+  opacity: 0; transition: all 0.3s;
+  z-index: 350; white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.empty-state small { font-size: 12px; opacity: 0.7; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+
+/* ── Mobile bottom nav: centered FAB ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  box-shadow: 0 -4px 24px rgba(0,55,120,0.10);
+  padding: 0 4px;
+  gap: 8px;
+}
+.nav-btn {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px;
+  padding: 6px 14px; border: none; background: none;
+  cursor: pointer; font-family: inherit;
+  color: var(--muted-lt); transition: color 0.18s;
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  min-height: 52px; -webkit-tap-highlight-color: transparent;
+}
+.nav-btn.active { color: var(--navy-mid); }
+.nav-icon { font-size: 22px; line-height: 1; transition: transform 0.18s; }
+.nav-btn.active .nav-icon { transform: scale(1.15); }
+.nav-indicator {
+  width: 20px; height: 3px; border-radius: 2px;
+  background: var(--yellow); margin-top: 1px;
+  opacity: 0; transition: opacity 0.18s;
+}
+.nav-btn.active .nav-indicator { opacity: 1; }
+
+/* Center FAB — mobile only */
+.nav-fab-wrap {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  width: 72px;
+  position: relative;
+}
+.nav-fab {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--yellow), var(--yellow-dk));
+  color: var(--navy); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700; line-height: 1;
+  box-shadow: 0 4px 20px rgba(245,166,35,0.55);
+  transition: transform 0.18s, box-shadow 0.18s;
+  margin-bottom: 10px;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+.nav-fab::before {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid rgba(245,166,35,0.30);
+  animation: fab-ring 2s infinite;
+}
+@keyframes fab-ring { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 0; } }
+.nav-fab:active { transform: scale(0.92); }
+.nav-fab:hover { box-shadow: 0 6px 28px rgba(245,166,35,0.65); }
+
+/* Desktop FAB — fixed bottom right */
+.desktop-fab {
+  display: none;
+  position: fixed; bottom: 32px; right: 32px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--yellow), var(--yellow-dk));
+  color: var(--navy); border: none; cursor: pointer;
+  align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700; line-height: 1;
+  box-shadow: 0 6px 24px rgba(245,166,35,0.55);
+  transition: transform 0.18s, box-shadow 0.18s;
+  z-index: 150;
+}
+.desktop-fab:hover { transform: scale(1.08); box-shadow: 0 8px 32px rgba(245,166,35,0.70); }
+.desktop-fab:active { transform: scale(0.93); }
+
+@media (min-width: 480px) {
+  .kaw-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 640px) {
+  .merchant-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .merchant-list .mc:has(.mc-expanded.open) { grid-column: 1 / -1; }
+  .kaw-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── DESKTOP ≥ 900px — sidebar layout ── */
+@media (min-width: 900px) {
+  /* Body: flex row, sidebar + main */
+  body {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    padding-bottom: 0;
+    min-height: 100vh;
+    background: var(--bg2);
+  }
+
+  /* ── Mobile nav → becomes left sidebar ── */
+  .bottom-nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 230px;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    border-top: none;
+    border-right: 1px solid var(--border);
+    padding: 0 10px 24px;
+    gap: 2px;
+    box-shadow: none;
+    background: var(--surface);
+    overflow-y: auto;
+    order: -1;
+    /* reset mobile fixed positioning */
+    left: auto; right: auto; bottom: auto;
+  }
+
+  /* Brand header inside sidebar */
+  .sidebar-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 10px 16px;
+    margin-bottom: 6px;
+    border-bottom: none;
+    flex-shrink: 0;
+    background: var(--navy);
+    margin: 0 -20px 6px -20px;
+    padding: 18px 20px 16px;
+    border-radius: 10px;
+  }
+  .sidebar-brand-logo {
+    width: 36px; height: 36px;
+    background: var(--yellow); color: var(--navy);
+    font-weight: 800; font-size: 11px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(245,166,35,.35);
+  }
+  .sidebar-brand-text { font-size: 12px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .sidebar-brand-sub  { font-size: 10px; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+  /* Hide mobile FAB wrap inside sidebar */
+  .nav-fab-wrap { display: none !important; }
+
+  /* Nav buttons → horizontal rows in sidebar */
+  .nav-btn {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: var(--r-xs);
+    font-size: 13px;
+    width: 100%;
+    height: auto;
+    min-height: unset;
+    color: var(--text-2);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .nav-btn:hover { background: var(--bg); }
+  .nav-btn.active { background: #EEF6FF; color: var(--navy-mid); font-weight: 700; }
+  .nav-icon { font-size: 18px; }
+  .nav-btn .nav-indicator { display: none !important; }
+
+  /* Desktop FAB — fixed bottom right, show it */
+  .desktop-fab { display: flex !important; }
+
+  /* Hide the desktop top nav (sidebar handles nav) */
+  .desktop-nav { display: none !important; }
+
+  /* ── Right column: header + content ── */
+  .app-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .app-header { position: sticky; top: 0; z-index: 100; }
+
+  /* ── Content layout ── */
+  .merchant-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 18px 28px 80px;
+  }
+  .merchant-list .mc:has(.mc-expanded.open) { grid-column: 1 / -1; }
+  .kaw-grid { grid-template-columns: repeat(3, 1fr); padding: 0 28px 28px; }
+  #page-dashboard .kaw-grid { padding: 0 28px 28px; }
+  .dash-hero { padding: 28px 28px 30px; }
+  .sec-hdr { padding: 20px 28px 10px; }
+  .quick-actions { padding: 16px 28px 0; }
+  .hdr-top { padding: 14px 24px 10px; }
+  .hdr-search { padding: 0 24px 12px; }
+  .kaw-tabs { padding: 0 24px 12px; }
+  .filter-panel { margin: 0 28px; border-radius: var(--r-sm); border: 1px solid var(--border-md); }
+}
+
+@media (min-width: 1200px) {
+  .bottom-nav { width: 250px; }
+  .merchant-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="app-right">
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="app-header">
+  <div class="hdr-top">
+    <div class="hdr-brand">
+      <div class="hdr-logo">LVM</div>
+      <div class="hdr-text">
+        <div class="hdr-title">Mapping Green Ville</div>
+        <div class="hdr-sub">Cab. Jakarta Green Ville · 16500</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-sync" id="syncBtn" onclick="syncNow()">
+        <span class="sync-dot offline" id="syncDot"></span> Sync
+      </button>
+      <div class="hdr-pill" id="headerCount">-</div>
+    </div>
+  </div>
+
+  <!-- Search bar (list page) -->
+  <div class="hdr-search" id="searchBarEl" style="display:none;">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari nama merchant...">
+    </div>
+    <button class="btn-filter-hdr" id="filterToggleBtn" onclick="toggleFilter()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      Filter
+    </button>
+  </div>
+
+  <!-- Kawasan quick tabs -->
+  <div class="kaw-tabs" id="kawQuickTabs" style="display:none;">
+    <button class="kaw-tab active" onclick="setKawTab(this,'ALL')">Semua</button>
+    <button class="kaw-tab" onclick="setKawTab(this,'A')">Kaw A</button>
+    <button class="kaw-tab" onclick="setKawTab(this,'B')">Kaw B</button>
+    <button class="kaw-tab" onclick="setKawTab(this,'C')">Kaw C</button>
+    <button class="kaw-tab" onclick="setKawTab(this,'D')">Kaw D</button>
+    <button class="kaw-tab" onclick="setKawTab(this,'E')">Kaw E</button>
+    <button class="kaw-tab" onclick="setKawTab(this,'F')">Kaw F</button>
+  </div>
+</header>
+
+<!-- Sync bar -->
+<div class="sync-bar" id="syncBar"></div>
+
+<!-- Stats strip (list page only) -->
+<div class="stats-strip" id="statsStrip" style="display:none;">
+  <div class="stat-cell"><div class="stat-num" id="statTotal">-</div><div class="stat-lbl">Total</div></div>
+  <div class="stat-cell"><div class="stat-num" id="statVisit">-</div><div class="stat-lbl">Visited</div></div>
+  <div class="stat-cell"><div class="stat-num" id="statMandiri">-</div><div class="stat-lbl">Mandiri</div></div>
+  <div class="stat-cell"><div class="stat-num" id="statDone">-</div><div class="stat-lbl">Done</div></div>
+</div>
+
+<div class="main-content">
+
+<!-- ══════════════ PAGE: DASHBOARD ══════════════ -->
+<div class="page active" id="page-dashboard">
+
+  <!-- Hero -->
+  <div class="dash-hero">
+    <div class="hero-top">
+      <div class="hero-greeting">
+        <h2>🗺️ Kawasan Green Ville</h2>
+        <p>Pantau progress mapping merchant Anda</p>
+      </div>
+      <div class="hero-badge" id="heroDate"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n" id="hero-total">-</div><div class="hs-l">Total</div></div>
+      <div class="hs"><div class="hs-n" id="hero-visit">-</div><div class="hs-l">Visited</div></div>
+      <div class="hs"><div class="hs-n" id="hero-mandiri">-</div><div class="hs-l">Mandiri</div></div>
+      <div class="hs"><div class="hs-n" id="hero-done">-</div><div class="hs-l">Done</div></div>
+    </div>
+  </div>
+
+  <!-- Denah -->
+  <div class="denah-section">
+    <div class="section-title-bar">
+      <div class="section-title">🗺️ Denah Kawasan</div>
+      <span class="section-hint">Tap kawasan → filter list</span>
+    </div>
+    <div class="denah-scroll">
+      <div class="denah-canvas" id="denahCanvas">
+        <!-- Roads -->
+        <div class="road-h" style="top:30.5%;height:2%;"></div>
+        <div class="road-h" style="top:59%;left:26%;right:19%;height:1.5%;"></div>
+        <div class="road-v" style="left:40.5%;width:1.5%;"></div>
+        <!-- Boundary boxes -->
+        <div class="boundary" style="top:10%;left:42%;right:19%;height:24%;"></div>
+        <div class="boundary" style="top:44%;left:42%;right:19%;height:28%;"></div>
+        <!-- KAW A -->
+        <div class="kw" style="left:0%;top:20%;width:40%;height:10%;background:var(--kA);" onclick="goKawasan('A')"><span class="ltr">A</span></div>
+        <div class="kw" style="left:42%;top:20%;right:19%;height:10%;background:var(--kA);" onclick="goKawasan('A')"><span class="ltr">A</span><span class="cnt" id="cnt-A">-</span></div>
+        <!-- KAW B -->
+        <div class="kw vert" style="right:10%;top:0%;width:8%;height:57%;background:var(--kB);" onclick="goKawasan('B')"><span class="ltr">B</span><span class="cnt" id="cnt-B">-</span></div>
+        <div class="kw vert" style="right:1%;top:0%;width:7%;height:45%;background:var(--kB);" onclick="goKawasan('B')"><span class="ltr">B</span></div>
+        <!-- KAW C -->
+        <div class="kw" style="left:0%;top:44%;width:8%;height:10%;background:var(--kC);" onclick="goKawasan('C')"><span class="ltr" style="font-size:clamp(9px,2vw,14px)">C</span></div>
+        <div class="kw" style="left:21%;top:44%;width:11%;height:10%;background:var(--kC);" onclick="goKawasan('C')"><span class="ltr" style="font-size:clamp(9px,2vw,14px)">C</span></div>
+        <div class="kw" style="left:33%;top:44%;width:8%;height:10%;background:var(--kC);" onclick="goKawasan('C')"><span class="ltr" style="font-size:clamp(9px,2vw,14px)">C</span></div>
+        <div class="kw" style="left:42%;top:44%;right:19%;height:10%;background:var(--kC);" onclick="goKawasan('C')"><span class="ltr" style="font-size:clamp(9px,2vw,14px)">C</span><span class="cnt" id="cnt-C">-</span></div>
+        <!-- KAW D -->
+        <div class="kw" style="left:26%;top:60%;width:15%;height:10%;background:var(--kD);" onclick="goKawasan('D')"><span class="ltr" style="font-size:clamp(9px,2vw,14px)">D</span></div>
+        <div class="kw" style="left:42%;top:60%;right:19%;height:10%;background:var(--kD);" onclick="goKawasan('D')"><span class="ltr" style="font-size:clamp(9px,2vw,14px)">D</span><span class="cnt" id="cnt-D">-</span></div>
+        <!-- KAW E -->
+        <div class="kw" style="left:0%;top:47%;width:8%;height:7%;background:var(--kE);" onclick="goKawasan('E')"><span class="ltr" style="font-size:clamp(8px,1.8vw,12px)">E</span></div>
+        <div class="kw vert" style="left:0%;top:55%;width:8%;height:44%;background:var(--kE);" onclick="goKawasan('E')"><span class="ltr">E</span><span class="cnt" id="cnt-E">-</span></div>
+        <!-- KAW F -->
+        <div class="kw" style="left:20%;top:47%;width:9%;height:7%;background:var(--kF);" onclick="goKawasan('F')"><span class="ltr" style="font-size:clamp(8px,1.8vw,12px)">F</span></div>
+        <div class="kw vert" style="left:20%;top:55%;width:9%;height:44%;background:var(--kF);" onclick="goKawasan('F')"><span class="ltr">F</span><span class="cnt" id="cnt-F">-</span></div>
+        <!-- Office markers -->
+        <div class="office-pin" style="left:55%;top:1%;transform:translateX(-50%);">
+          <div class="office-icon">🏦</div><div class="office-lbl">Cab Baru</div>
+        </div>
+        <div class="office-pin" style="left:42%;top:29%;transform:translateX(-50%);">
+          <div class="office-icon">🏦</div><div class="office-lbl">Cab Lama</div>
+        </div>
+        <div class="taman-pin" style="left:10%;top:63%;">Taman<br>Ratu</div>
+      </div>
+    </div>
+    <!-- Legend -->
+    <div class="legend-row">
+      <div class="leg"><div class="leg-dot" style="background:var(--kA)"></div>Kaw A</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--kB)"></div>Kaw B</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--kC)"></div>Kaw C</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--kD)"></div>Kaw D</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--kE)"></div>Kaw E</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--kF)"></div>Kaw F</div>
+      <div class="leg"><span style="font-size:12px">🏦</span>Kantor Cab.</div>
+    </div>
+  </div>
+
+  <!-- Kawasan stat cards -->
+  <div class="kaw-section">
+    <div class="kaw-section-title">Statistik Per Kawasan</div>
+    <div class="kaw-grid" id="kawGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: LIST ══════════════ -->
+<div class="page" id="page-list">
+  <!-- Filter panel — inside list page, hidden by default -->
+  <div class="filter-panel" id="filterPanel">
+    <div class="filter-label">Tipe Bisnis</div>
+    <div class="chip-row" id="bizChips"></div>
+    <div class="filter-label">Status Visit</div>
+    <div class="chip-row" id="visitChips">
+      <div class="chip active" onclick="toggleVisitFilter(this,'')">Semua</div>
+      <div class="chip" onclick="toggleVisitFilter(this,'SUDAH')">✓ Sudah Visit</div>
+      <div class="chip" onclick="toggleVisitFilter(this,'BELUM')">Belum Visit</div>
+    </div>
+    <div class="filter-selects">
+      <select class="filter-sel" id="hasilFilter" onchange="applyFilters()">
+        <option value="">Semua Hasil</option>
+        <option value="SUDAH">Done / Sudah</option>
+        <option value="FOLLOW UP">Follow Up</option>
+        <option value="TIDAK BERMINAT">Tidak Berminat</option>
+        <option value="BELUM BERMINAT">Belum Berminat</option>
+      </select>
+      <select class="filter-sel" id="mandiriFilter" onchange="applyFilters()">
+        <option value="">Semua Mandiri</option>
+        <option value="rekening">Ada Rekening</option>
+        <option value="edc">Ada EDC</option>
+        <option value="qr">Ada QR</option>
+        <option value="none">Belum Ada</option>
+      </select>
+    </div>
+  </div>
+  <div class="merchant-list" id="merchantList"></div>
+</div>
+
+</div><!-- /main-content -->
+</div><!-- /app-right -->
+
+<!-- ══════════════ BOTTOM NAV / SIDEBAR ══════════════ -->
+<nav class="bottom-nav">
+  <!-- Brand block — visible only on desktop sidebar -->
+  <div class="sidebar-brand" style="display:none;">
+    <div class="sidebar-brand-logo">LVM</div>
+    <div>
+      <div class="sidebar-brand-text">Green Ville</div>
+      <div class="sidebar-brand-sub">Cab. Jakarta · 16500</div>
+    </div>
+  </div>
+  <button class="nav-btn active" id="navDash" onclick="switchPage('dashboard','ALL',this)">
+    <span class="nav-icon">🗺️</span>
+    <span>Denah</span>
+    <div class="nav-indicator"></div>
+  </button>
+  <div class="nav-fab-wrap">
+    <button class="nav-fab" onclick="openAddModal()">＋</button>
+  </div>
+  <button class="nav-btn" id="navList" onclick="switchPage('list','ALL',this)">
+    <span class="nav-icon">📋</span>
+    <span>Daftar</span>
+    <div class="nav-indicator"></div>
+  </button>
+  <!-- Center FAB -->
+
+  <!-- Setup button hidden - config is hardcoded -->
+</nav>
+
+
+<!-- Desktop FAB — bottom right -->
+<button class="desktop-fab" onclick="openAddModal()">＋</button>
+
+<!-- ══════════════ ADD MODAL ══════════════ -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-sheet">
+    <button class="modal-close" onclick="closeAddModal()">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-title">＋ Tambah Merchant Baru</div>
+
+    <div class="form-group">
+      <label>Nama Merchant *</label>
+      <input type="text" id="newNama" placeholder="Nama toko / merchant">
+    </div>
+    <div class="form-group">
+      <label>Tipe Bisnis</label>
+      <select id="newBiz">
+        <option>F&B</option><option>PERDAGANGAN</option><option>JASA</option>
+        <option>HEALTHCARE</option><option>EDUCATION</option><option>COMPANY</option>
+        <option>SUPERMARKET</option><option>IBADAH</option><option>OTHER</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Kawasan</label>
+      <select id="newKawasan">
+        <option>A</option><option>B</option><option>C</option>
+        <option>D</option><option>E</option><option>F</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>🏦 Produk Mandiri</label>
+      <div class="form-check-grid">
+        <label class="form-check" id="chk-m-rek" onclick="toggleChk(this)"><span class="chk-box">✓</span> Rekening</label>
+        <label class="form-check" id="chk-m-edc" onclick="toggleChk(this)"><span class="chk-box">✓</span> EDC</label>
+        <label class="form-check" id="chk-m-qr"  onclick="toggleChk(this)"><span class="chk-box">✓</span> QR / QRIS</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>🏧 Bank Lain</label>
+      <div class="form-check-grid">
+        <label class="form-check" id="chk-b-edc" onclick="toggleChk(this)"><span class="chk-box">✓</span> EDC</label>
+        <label class="form-check" id="chk-b-qr"  onclick="toggleChk(this)"><span class="chk-box">✓</span> QR</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Status Visit</label>
+      <select id="newVisit">
+        <option value="">Belum</option>
+        <option value="SUDAH">Sudah</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Hasil Visit</label>
+      <input type="text" id="newHasil" placeholder="FOLLOW UP / SUDAH / TIDAK BERMINAT...">
+    </div>
+    <div class="form-group">
+      <label>Keterangan</label>
+      <textarea id="newKet" rows="2" placeholder="EDC BCA, ANCHOR, dsb..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>📸 Foto Merchant</label>
+      <div onclick="document.getElementById('mpPhoto').click()" class="photo-upload-area">
+        <div class="pu-icon">📷</div>
+        <p>Ambil Foto / Pilih dari Galeri</p>
+      </div>
+      <input type="file" id="mpPhoto" accept="image/*" multiple onchange="handleModalPhotos(this)" style="display:none">
+      <div class="photo-preview-row" id="modalPhotoPreview"></div>
+    </div>
+    <button class="btn-submit" onclick="addMerchant()">💾 Simpan Merchant</button>
+  </div>
+</div>
+
+<!-- ══════════════ EDIT MODAL ══════════════ -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-sheet">
+    <button class="modal-close" onclick="closeEditModal()">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-title">✏️ Edit Merchant</div>
+    <input type="hidden" id="editId">
+
+    <div class="form-group">
+      <label>Nama Merchant *</label>
+      <input type="text" id="editNama" placeholder="Nama toko / merchant">
+    </div>
+    <div class="form-group">
+      <label>Tipe Bisnis</label>
+      <select id="editBiz">
+        <option>F&B</option><option>PERDAGANGAN</option><option>JASA</option>
+        <option>HEALTHCARE</option><option>EDUCATION</option><option>COMPANY</option>
+        <option>SUPERMARKET</option><option>IBADAH</option><option>OTHER</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Kawasan</label>
+      <select id="editKawasan">
+        <option>A</option><option>B</option><option>C</option>
+        <option>D</option><option>E</option><option>F</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>🏦 Produk Mandiri</label>
+      <div class="form-check-grid">
+        <label class="form-check" id="echk-m-rek" onclick="toggleChk(this)"><span class="chk-box">✓</span> Rekening</label>
+        <label class="form-check" id="echk-m-edc" onclick="toggleChk(this)"><span class="chk-box">✓</span> EDC</label>
+        <label class="form-check" id="echk-m-qr"  onclick="toggleChk(this)"><span class="chk-box">✓</span> QR / QRIS</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>🏧 Bank Lain</label>
+      <div class="form-check-grid">
+        <label class="form-check" id="echk-b-edc" onclick="toggleChk(this)"><span class="chk-box">✓</span> EDC</label>
+        <label class="form-check" id="echk-b-qr"  onclick="toggleChk(this)"><span class="chk-box">✓</span> QR</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Status Visit</label>
+      <select id="editVisit">
+        <option value="">Belum</option>
+        <option value="SUDAH">Sudah</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Hasil Visit</label>
+      <input type="text" id="editHasil" placeholder="Isi hasil visit...">
+    </div>
+    <div class="form-group">
+      <label>Keterangan</label>
+      <textarea id="editKet" rows="2" placeholder="EDC BCA, ANCHOR, dsb..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="saveEditMerchant()">💾 Simpan Perubahan</button>
+  </div>
+</div>
+
+<!-- ══════════════ SETUP MODAL ══════════════ -->
+<div class="modal-overlay" id="setupModal">
+  <div class="modal-sheet">
+    <button class="modal-close" onclick="closeSetupModal()">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚙️ Setup & Integrasi</div>
+
+    <!-- Google Sheets Section -->
+    <div class="setup-section">
+      <div class="setup-section-title">
+        <span>📊</span> Google Sheets Sync
+        <span class="setup-badge" id="scriptUrlBadge" style="background:#16a34a;color:#fff;display:none;">✅ URL AKTIF</span>
+      </div>
+      <p class="setup-info-text">Sinkronisasi data merchant ke Google Sheets secara otomatis.</p>
+      
+      <div class="form-group">
+        <label>📋 Apps Script URL</label>
+        <input type="text" id="scriptUrlInput" placeholder="Paste URL dari Google Apps Script Anda (misal: https://script.google.com/macros/s/AKfyc...)">
+        <small style="color:var(--muted);margin-top:4px;display:block;">Dapatkan dari: Google Apps Script → Deploy → Deployments → Copy execution URL</small>
+      </div>
+      
+      <div class="setup-btn-row">
+        <button class="btn-primary" onclick="saveScriptUrl()">💾 Simpan URL</button>
+        <button class="btn-secondary" onclick="pullFromSheets()">⬇️ Pull dari Sheets</button>
+        <button class="btn-secondary" onclick="syncAll()">⬆️ Full Sync</button>
+        <button class="btn-secondary" onclick="testConn()">🔌 Test</button>
+      </div>
+    </div>
+
+    <!-- Supabase Section -->
+    <div class="setup-section">
+      <div class="setup-section-title">
+        <span>🗄️</span> Supabase Storage (Foto)
+        <span class="setup-badge" id="sbBadge" style="display:none;background:#16a34a;color:#fff;">TERHUBUNG</span>
+      </div>
+      <p class="setup-info-text">Simpan foto merchant ke Supabase Storage. Buat bucket bernama <strong>merchant-photos</strong> dengan akses public read di project Supabase Anda.</p>
+      <div class="form-group">
+        <label>Supabase Project URL</label>
+        <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co">
+      </div>
+      <div class="form-group">
+        <label>Supabase Anon Key</label>
+        <input type="text" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI...">
+      </div>
+      <div class="setup-btn-row">
+        <button class="btn-primary" onclick="saveSupabase()">💾 Simpan</button>
+        <button class="btn-secondary" onclick="testSupabase()">🔌 Test</button>
+        <button class="btn-secondary btn-danger" onclick="clearSupabase()">🗑️ Hapus</button>
+      </div>
+    </div>
+
+    <!-- Apps Script Code -->
+    <div class="setup-section">
+      <div class="setup-section-title"><span>📋</span> Apps Script Code</div>
+      <p class="setup-info-text">Tempelkan kode ini di Google Apps Script project Anda (bound ke Sheet atau standalone).</p>
+      <div class="code-box">
+        <div class="code-box-hdr">
+          <span style="color:#64748b;font-size:11px;font-weight:700;">CODE.gs</span>
+          <button class="btn-copy" onclick="copyScript()">Salin</button>
+        </div>
+        <pre id="appsScriptCode">const SHEET_NAME = 'Merchants';
+const PHOTO_FOLDER = 'GV_Mapping_Fotos';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (data.action === 'save' || data.action === 'upsert') {
+      const merchants = data.merchants || [];
+      if (data.action === 'save') { sh.clearContents(); }
+      const headers = ['id','nama','business','kawasan','mandiri_rek','mandiri_edc','mandiri_qr','bank_lain_edc','bank_lain_qr','visit','hasil_visit','keterangan','photos','updated_at'];
+      if (sh.getLastRow() === 0 || data.action === 'save') sh.appendRow(headers);
+      if (data.action === 'upsert') {
+        const existing = sh.getDataRange().getValues();
+        merchants.forEach(m => {
+          let found = false;
+          for (let i = 1; i < existing.length; i++) {
+            if (String(existing[i][0]) === String(m.id)) {
+              sh.getRange(i+1, 1, 1, headers.length).setValues([headers.map(h => m[h] !== undefined ? m[h] : '')]);
+              found = true; break;
+            }
+          }
+          if (!found) sh.appendRow(headers.map(h => m[h] !== undefined ? m[h] : ''));
+        });
+      } else {
+        merchants.forEach(m => sh.appendRow(headers.map(h => m[h] !== undefined ? m[h] : '')));
+      }
+      return ContentService.createTextOutput(JSON.stringify({ok:true,saved:merchants.length})).setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === 'delete') {
+      const rows = sh.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === String(data.id)) { sh.deleteRow(i+1); break; }
+      }
+      return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === 'uploadPhoto') {
+      const folder = getOrCreateFolder(PHOTO_FOLDER);
+      const blob = Utilities.newBlob(Utilities.base64Decode(data.base64.split(',')[1]), data.mimeType, `m${data.mid}_${data.idx}_${Date.now()}.jpg`);
+      const file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      const url = 'https://drive.google.com/uc?export=view&id=' + file.getId();
+      return ContentService.createTextOutput(JSON.stringify({ok:true,url})).setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify({error:'Unknown action'})).setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({error:err.message})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh || sh.getLastRow() < 2) return ContentService.createTextOutput(JSON.stringify({merchants:[]})).setMimeType(ContentService.MimeType.JSON);
+  const data = sh.getDataRange().getValues();
+  const headers = data[0];
+  const merchants = data.slice(1).map(row => {
+    const obj = {};
+    headers.forEach((h,i) => obj[h] = row[i]);
+    obj.id = parseInt(obj.id) || 0;
+    return obj;
+  });
+  return ContentService.createTextOutput(JSON.stringify({merchants})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getOrCreateFolder(name) {
+  const iter = DriveApp.getFoldersByName(name);
+  return iter.hasNext() ? iter.next() : DriveApp.createFolder(name);
+}</pre>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h3>🗑️ Hapus Merchant?</h3>
+    <p id="confirmMsg"></p>
+    <div class="confirm-btns">
+      <button class="btn-cancel-conf" onclick="closeConfirm()">Batal</button>
+      <button class="btn-confirm-del" onclick="confirmDelete()">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  CONSTANTS & STATE
+// ════════════════════════════════════════════════════
+const SK  = 'gv_v4b';
+const PK  = 'gv_photos_v4b';
+const SK_SB = 'gv_supabase_v1';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbylui48JHeBAO15r1T94Iht_EuOsHhTggpa2pQ8OdX_d5hJJp_rTggEGuZnj1Xx05S0jg/exec';
+
+const INITIAL_DATA = [];
+
+const KAW_COLOR = {A:'var(--kA)',B:'var(--kB)',C:'var(--kC)',D:'var(--kD)',E:'var(--kE)',F:'var(--kF)'};
+const KAW_HEX   = {A:'#2563EB',B:'#7C3AED',C:'#EA580C',D:'#16A34A',E:'#0891B2',F:'#DB2777'};
+const BIZ_EMOJI = {'F&B':'🍜','PERDAGANGAN':'🛍️','JASA':'🔧','HEALTHCARE':'🏥','EDUCATION':'📚','COMPANY':'🏢','SUPERMARKET':'🏪','IBADAH':'⛪','HEALTH':'💊','OTHER':'📌'};
+const BIZ_CLR   = {'F&B':'#FEF3C7','PERDAGANGAN':'#DBEAFE','JASA':'#FCE7F3','HEALTHCARE':'#D1FAE5','EDUCATION':'#EDE9FE','COMPANY':'#F3F4F6','SUPERMARKET':'#FEE2E2','IBADAH':'#FEF9C3','HEALTH':'#D1FAE5','OTHER':'#F1F5F9'};
+
+let merchants = [], photos = {}, nextId = 300;
+let dirtyIds = new Set();
+let activeKawasan = 'ALL', currentPage = 'dashboard';
+let searchQ = '', filterBiz = '', filterVisit = '', filterHasil = '', filterMandiri = '';
+let expandedId = null, pendingPhotos = [];
+let syncing = false;
+
+// Supabase config
+let sbCfg = { url: '', key: '' };
+
+// Google Apps Script config
+let cfg = { scriptUrl: SCRIPT_URL };
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+function init() {
+  loadData();
+  loadSbCfg();
+  loadScriptUrl();
+  buildBizChips();
+  updateDenahCounts();
+  renderKawCards();
+  updateStats(merchants);
+  setSyncState('online');
+  setHeroDate();
+  document.getElementById('searchBarEl').style.display = 'none';
+  document.getElementById('kawQuickTabs').style.display = 'none';
+}
+
+function setHeroDate() {
+  const d = new Date();
+  const opts = { weekday: 'short', day: 'numeric', month: 'short' };
+  document.getElementById('heroDate').textContent = d.toLocaleDateString('id-ID', opts);
+}
+
+// ════════════════════════════════════════════════════
+//  DATA MANAGEMENT
+// ════════════════════════════════════════════════════
+function loadData() {
+  try {
+    const s = localStorage.getItem(SK), p = localStorage.getItem(PK);
+    merchants = s ? JSON.parse(s) : JSON.parse(JSON.stringify(INITIAL_DATA));
+    photos    = p ? JSON.parse(p) : {};
+    if (!s) localStorage.setItem(SK, JSON.stringify(merchants));
+    nextId = Math.max(...merchants.map(m => Number(m.id) || 0), 299) + 1;
+  } catch(e) {
+    merchants = JSON.parse(JSON.stringify(INITIAL_DATA));
+    photos = {};
+  }
+}
+function saveData()   { localStorage.setItem(SK, JSON.stringify(merchants)); }
+function savePhotos() {
+  try { localStorage.setItem(PK, JSON.stringify(photos)); }
+  catch(e) { showToast('⚠️ Storage foto penuh!'); }
+}
+
+function loadSbCfg() {
+  // Hardcoded Supabase config
+  sbCfg = {
+    url: 'https://udtymeivorwdhdzetzgy.supabase.co',
+    key: 'sb_secret_-nzrMVOdSZu5yeXvjUZw7Q_1VSGHWYO'
+  };
+  updateSbBadge();
+  // Pre-fill setup fields
+  if (document.getElementById('sbUrl'))  document.getElementById('sbUrl').value  = sbCfg.url  || '';
+  if (document.getElementById('sbKey'))  document.getElementById('sbKey').value  = sbCfg.key  || '';
+}
+
+function loadScriptUrl() {
+  try {
+    const savedUrl = localStorage.getItem('gv_script_url');
+    if (savedUrl && savedUrl !== SCRIPT_URL) {
+      cfg.scriptUrl = savedUrl;
+      console.log('✅ Custom Script URL loaded from localStorage:', savedUrl);
+    } else {
+      console.log('⚠️ No custom Script URL found. Will use system default (if available).');
+    }
+    // Pre-fill setup field if available
+    if (document.getElementById('scriptUrlInput')) {
+      document.getElementById('scriptUrlInput').value = cfg.scriptUrl || '';
+    }
+    updateScriptUrlBadge();
+  } catch(e) { console.error('Error loading script URL:', e); }
+}
+
+function saveScriptUrl() {
+  const url = (document.getElementById('scriptUrlInput')?.value || '').trim();
+  if (!url) { showToast('⚠️ Script URL wajib diisi!'); return; }
+  if (!url.includes('script.google.com')) {
+    showToast('⚠️ URL harus dari Google Apps Script (script.google.com)');
+    return;
+  }
+  cfg.scriptUrl = url;
+  localStorage.setItem('gv_script_url', url);
+  console.log('✅ Script URL saved and loaded:', url);
+  updateScriptUrlBadge();
+  showToast('✅ Script URL tersimpan! Siap untuk sync.');
+}
+
+function updateScriptUrlBadge() {
+  const customUrl = localStorage.getItem('gv_script_url');
+  const badge = document.querySelector('[id="scriptUrlBadge"]');
+  if (badge) {
+    if (customUrl && customUrl !== SCRIPT_URL) {
+      badge.style.display = 'inline-flex';
+      badge.textContent = '✅ URL AKTIF';
+      badge.style.background = '#16a34a';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+}
+function saveSupabase() {
+  const url = document.getElementById('sbUrl').value.trim().replace(/\/$/, '');
+  const key = document.getElementById('sbKey').value.trim();
+  if (!url || !key) { showToast('⚠️ URL dan Key wajib diisi!'); return; }
+  sbCfg = { url, key };
+  localStorage.setItem(SK_SB, JSON.stringify(sbCfg));
+  updateSbBadge();
+  showToast('✅ Supabase tersimpan!');
+}
+function clearSupabase() {
+  sbCfg = { url: '', key: '' };
+  localStorage.removeItem(SK_SB);
+  document.getElementById('sbUrl').value = '';
+  document.getElementById('sbKey').value = '';
+  updateSbBadge();
+  showToast('🗑️ Config Supabase dihapus');
+}
+function updateSbBadge() {
+  const b = document.getElementById('sbBadge');
+  if (b) b.style.display = sbCfg.url && sbCfg.key ? 'inline-flex' : 'none';
+}
+
+async function testSupabase() {
+  const url = (document.getElementById('sbUrl')?.value || '').trim().replace(/\/$/, '');
+  const key = (document.getElementById('sbKey')?.value || '').trim();
+  if (!url || !key) { showSyncBar('⚠️ Isi URL dan Key dulu sebelum test.', 'error'); return; }
+  showSyncBar('🔌 Testing koneksi Supabase...', 'loading');
+  try {
+    // Cek akses bucket merchant-photos
+    const res = await fetch(`${url}/storage/v1/bucket/merchant-photos`, {
+      headers: { 'Authorization': `Bearer ${key}`, 'apikey': key }
+    });
+    if (res.status === 200) {
+      showSyncBar('✅ Supabase terhubung! Bucket "merchant-photos" ditemukan.');
+      return;
+    }
+    if (res.status === 404) {
+      showSyncBar('❌ Bucket "merchant-photos" tidak ada — buat dulu di Supabase Storage.', 'error');
+      return;
+    }
+    if (res.status === 401 || res.status === 403) {
+      showSyncBar('❌ API Key salah atau tidak punya akses. Gunakan anon/service_role key.', 'error');
+      return;
+    }
+    const body = await res.text();
+    showSyncBar(`❌ Status ${res.status}: ${body.substring(0,80)}`, 'error');
+  } catch(e) {
+    showSyncBar('❌ Tidak bisa konek ke Supabase: ' + (e.message || 'network error'), 'error');
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  STATUS LOGIC
+// ════════════════════════════════════════════════════
+function getStatus(m) {
+  const h = (m.hasil_visit || '').toUpperCase(), v = (m.visit || '').toUpperCase();
+  if (h.includes('SUDAH') || h === 'DONE AKUSISI')
+    return { color:'#16a34a', bg:'#dcfce7', label:'Done',      dot:'#22c55e' };
+  if (h.includes('FOLLOW UP') || h.includes('FOLLOU UP'))
+    return { color:'#ca8a04', bg:'#fef9c3', label:'Follow Up', dot:'#eab308' };
+  if (h.includes('TIDAK BERMINAT') || h.includes('BELUM BERMINAT'))
+    return { color:'#dc2626', bg:'#fee2e2', label:'Ditolak',   dot:'#ef4444' };
+  if (v === 'SUDAH' || v === 'V')
+    return { color:'#0369a1', bg:'#dbeafe', label:'Visited',   dot:'#3b82f6' };
+  return { color:'#94a3b8', bg:'#f1f5f9', label:'Belum',       dot:'#cbd5e1' };
+}
+
+function kwStats(k) {
+  const m = merchants.filter(x => x.kawasan === k);
+  return {
+    total:   m.length,
+    visited: m.filter(x => (x.visit||'').toUpperCase() === 'SUDAH').length,
+    done:    m.filter(x => { const h=(x.hasil_visit||'').toUpperCase(); return h.includes('SUDAH') || h==='DONE AKUSISI'; }).length,
+    mandiri: m.filter(x => x.mandiri_rek || x.mandiri_edc || x.mandiri_qr).length
+  };
+}
+
+// ════════════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════════════
+function updateDenahCounts() {
+  ['A','B','C','D','E','F'].forEach(k => {
+    const el = document.getElementById('cnt-' + k);
+    if (el) el.textContent = kwStats(k).total;
+  });
+}
+
+function updateStats(filtered) {
+  document.getElementById('statTotal').textContent   = filtered.length;
+  document.getElementById('statVisit').textContent   = filtered.filter(m => (m.visit||'').toUpperCase() === 'SUDAH').length;
+  document.getElementById('statMandiri').textContent = filtered.filter(m => m.mandiri_rek || m.mandiri_edc || m.mandiri_qr).length;
+  document.getElementById('statDone').textContent    = filtered.filter(m => { const h=(m.hasil_visit||'').toUpperCase(); return h.includes('SUDAH') || h==='DONE AKUSISI'; }).length;
+  document.getElementById('headerCount').textContent = filtered.length + '/' + merchants.length;
+  // Hero stats (always total)
+  document.getElementById('hero-total').textContent   = merchants.length;
+  document.getElementById('hero-visit').textContent   = merchants.filter(m => (m.visit||'').toUpperCase() === 'SUDAH').length;
+  document.getElementById('hero-mandiri').textContent = merchants.filter(m => m.mandiri_rek || m.mandiri_edc || m.mandiri_qr).length;
+  document.getElementById('hero-done').textContent    = merchants.filter(m => { const h=(m.hasil_visit||'').toUpperCase(); return h.includes('SUDAH') || h==='DONE AKUSISI'; }).length;
+}
+
+function renderKawCards() {
+  const grid = document.getElementById('kawGrid');
+  grid.innerHTML = ['A','B','C','D','E','F'].map(k => {
+    const s = kwStats(k);
+    const pct = s.total ? Math.round(s.visited / s.total * 100) : 0;
+    const clr = KAW_HEX[k];
+    return `<div class="kaw-card" onclick="goKawasan('${k}')" style="--kc:${clr}">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${clr};border-radius:16px 16px 0 0;"></div>
+      <div class="kaw-card-head">
+        <div class="kaw-badge" style="background:${clr}">${k}</div>
+        <div class="kaw-info"><h4>Kawasan ${k}</h4><p>${s.total} merchant</p></div>
+      </div>
+      <div class="kaw-row3">
+        <div class="kaw-stat-box"><div class="kaw-stat-n" style="color:var(--navy-mid)">${s.total}</div><div class="kaw-stat-l">Total</div></div>
+        <div class="kaw-stat-box"><div class="kaw-stat-n" style="color:#0369a1">${s.visited}</div><div class="kaw-stat-l">Visit</div></div>
+        <div class="kaw-stat-box"><div class="kaw-stat-n" style="color:#16a34a">${s.done}</div><div class="kaw-stat-l">Done</div></div>
+      </div>
+      <div class="prog"><div class="prog-fill" style="width:${pct}%;background:${clr}"></div></div>
+      <div class="prog-pct">${pct}% visited</div>
+    </div>`;
+  }).join('');
+}
+
+function getFiltered() {
+  return merchants.filter(m => {
+    if (activeKawasan !== 'ALL' && m.kawasan !== activeKawasan) return false;
+    if (searchQ && !(m.nama||'').toLowerCase().includes(searchQ.toLowerCase())) return false;
+    if (filterBiz && m.business !== filterBiz) return false;
+    if (filterVisit === 'SUDAH' && (m.visit||'').toUpperCase() !== 'SUDAH') return false;
+    if (filterVisit === 'BELUM' && (m.visit||'').toUpperCase() === 'SUDAH') return false;
+    if (filterHasil) {
+      const h = (m.hasil_visit||'').toUpperCase();
+      if (filterHasil === 'SUDAH'          && !h.includes('SUDAH') && h !== 'DONE AKUSISI') return false;
+      if (filterHasil === 'FOLLOW UP'      && !h.includes('FOLLOW UP') && !h.includes('FOLLOU UP')) return false;
+      if (filterHasil === 'TIDAK BERMINAT' && !h.includes('TIDAK BERMINAT')) return false;
+      if (filterHasil === 'BELUM BERMINAT' && !h.includes('BELUM BERMINAT')) return false;
+    }
+    if (filterMandiri === 'rekening' && !m.mandiri_rek) return false;
+    if (filterMandiri === 'edc'      && !m.mandiri_edc) return false;
+    if (filterMandiri === 'qr'       && !m.mandiri_qr)  return false;
+    if (filterMandiri === 'none' && (m.mandiri_rek || m.mandiri_edc || m.mandiri_qr)) return false;
+    return true;
+  });
+}
+
+function renderList() {
+  const filtered = getFiltered();
+  updateStats(filtered);
+  const list = document.getElementById('merchantList');
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <p>Tidak ada merchant</p>
+      <small>Ubah filter atau kata kunci pencarian</small>
+    </div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(m => {
+    const st    = getStatus(m);
+    const mPh   = photos[m.id] || [];
+    const kwClr = KAW_HEX[m.kawasan] || '#94a3b8';
+    const bizBg = BIZ_CLR[m.business] || '#F1F5F9';
+
+    const avatarHtml = mPh.length
+      ? `<img src="${mPh[0]}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">${BIZ_EMOJI[m.business]||'📌'}</span>`
+      : `<span>${BIZ_EMOJI[m.business]||'📌'}</span>`;
+
+    // Product chips
+    let chips = '';
+    if (m.mandiri_rek) chips += `<span class="tag-mandiri">REK</span>`;
+    if (m.mandiri_edc) chips += `<span class="tag-mandiri">EDC</span>`;
+    if (m.mandiri_qr)  chips += `<span class="tag-mandiri">QR</span>`;
+    if (m.bank_lain_edc) chips += `<span class="tag-bank-lain">BL·EDC</span>`;
+    if (m.bank_lain_qr)  chips += `<span class="tag-bank-lain">BL·QR</span>`;
+
+    const isOpen = expandedId === Number(m.id);
+
+    // Expanded photo grid
+    const photoItems = mPh.map((src,i) => `<div class="photo-thumb-wrap">
+      <img src="${src}" onclick="event.stopPropagation();openLightbox('${src.replace(/'/g,"\\'")}')" alt="" onerror="this.style.opacity='.3'">
+      <button class="photo-del" onclick="event.stopPropagation();deletePhoto(${m.id},${i})">✕</button>
+    </div>`).join('');
+
+    const expandedHtml = `<div class="mc-expanded${isOpen?' open':''}" id="exp-${m.id}">
+      <div class="exp-photo-title">📸 Foto ${mPh.length ? `(${mPh.length})` : ''}</div>
+      <div class="exp-photo-row" id="pg-${m.id}">
+        ${photoItems}
+        <div>
+          <div class="photo-add-btn" onclick="event.stopPropagation();document.getElementById('pPhoto${m.id}').click()">📷 Foto</div>
+        </div>
+        <input type="file" id="pPhoto${m.id}" accept="image/*" multiple onchange="handleCardPhotos(this,${m.id})" style="display:none">
+      </div>
+      <div class="exp-grid">
+        <div>
+          <div class="exp-section-title">🏦 Mandiri</div>
+          <div class="exp-check-row"><span class="exp-chk ${m.mandiri_rek?'yes':'no'}">${m.mandiri_rek?'✓':'–'}</span> Rekening</div>
+          <div class="exp-check-row"><span class="exp-chk ${m.mandiri_edc?'yes':'no'}">${m.mandiri_edc?'✓':'–'}</span> EDC</div>
+          <div class="exp-check-row"><span class="exp-chk ${m.mandiri_qr?'yes':'no'}">${m.mandiri_qr?'✓':'–'}</span> QR/QRIS</div>
+        </div>
+        <div>
+          <div class="exp-section-title">🏧 Bank Lain</div>
+          <div class="exp-check-row"><span class="exp-chk ${m.bank_lain_edc?'yes':'no'}">${m.bank_lain_edc?'✓':'–'}</span> EDC</div>
+          <div class="exp-check-row"><span class="exp-chk ${m.bank_lain_qr?'yes':'no'}">${m.bank_lain_qr?'✓':'–'}</span> QR</div>
+        </div>
+      </div>
+      <div class="exp-field"><label>Keterangan</label><input type="text" value="${(m.keterangan||'').replace(/"/g,'&quot;')}" placeholder="Kosong..." onclick="event.stopPropagation()" onchange="updateField(${m.id},'keterangan',this.value)"></div>
+      <div class="exp-grid" style="margin-top:7px">
+        <div class="exp-field"><label>Status Visit</label>
+          <select onclick="event.stopPropagation()" onchange="updateField(${m.id},'visit',this.value)">
+            <option value="" ${!m.visit?'selected':''}>Belum</option>
+            <option value="SUDAH" ${m.visit==='SUDAH'?'selected':''}>Sudah</option>
+          </select>
+        </div>
+        <div class="exp-field"><label>Hasil Visit</label>
+          <input type="text" value="${(m.hasil_visit||'').replace(/"/g,'&quot;')}" placeholder="Isi hasil..." onclick="event.stopPropagation()" onchange="updateField(${m.id},'hasil_visit',this.value)">
+        </div>
+      </div>
+      <div class="card-btns">
+        <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((m.nama||'')+' Green Ville Jakarta')}" target="_blank" onclick="event.stopPropagation()">📍 Maps</a>
+        <button class="btn-save"    onclick="event.stopPropagation();saveCard(${m.id})">💾 Simpan</button>
+        <button class="btn-edit-sm" onclick="event.stopPropagation();openEditModal(${m.id})">✏️ Edit</button>
+        <button class="btn-del-sm"  onclick="event.stopPropagation();promptDelete(${m.id},'${(m.nama||'').replace(/'/g,"\\'")}')">🗑️</button>
+      </div>
+    </div>`;
+
+    return `<div class="mc" id="card-${m.id}" style="--kc:${kwClr};">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:${kwClr};"></div>
+      <div class="mc-main" onclick="toggleExpand(${m.id})">
+        <div class="mc-avatar" style="background:${bizBg}">${avatarHtml}</div>
+        <div class="mc-body">
+          <div class="mc-name">${m.nama}</div>
+          <div class="mc-tags">
+            <span class="tag-biz" style="background:${bizBg};color:#374151">${m.business}</span>
+            <span class="tag-kaw" style="background:${kwClr};color:#fff">Kaw.${m.kawasan}</span>
+            ${chips}
+          </div>
+        </div>
+        <div class="mc-right">
+          <span class="status-badge" style="background:${st.bg};color:${st.color}">
+            <span class="status-dot" style="background:${st.dot}"></span>${st.label}
+          </span>
+          ${mPh.length ? `<span class="mc-photo-count">📷 ${mPh.length}</span>` : ''}
+        </div>
+      </div>
+      ${expandedHtml}
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════
+//  PHOTO HANDLING
+// ════════════════════════════════════════════════════
+function handleCardPhotos(input, id) {
+  id = Number(id);
+  const files = Array.from(input.files);
+  files.forEach(f => {
+    const r = new FileReader();
+    r.onload = e => {
+      if (!photos[id]) photos[id] = [];
+      const localSrc = e.target.result;
+      const localIdx = photos[id].length;
+      photos[id].push(localSrc);
+      savePhotos();
+      refreshPhotoGrid(id);
+      // Mark dirty & sync data merchant (foto base64 terfilter, tapi data lain tersync duluan)
+      dirtyIds.add(id);
+      autoSync();
+      // Upload ke Supabase, lalu sync ulang dengan URL http agar URL masuk Sheets
+      uploadPhoto(localSrc, id, localIdx).then(uploadedUrl => {
+        if (uploadedUrl && uploadedUrl.startsWith('http') && photos[id]) {
+          photos[id][localIdx] = uploadedUrl;
+          savePhotos();
+          refreshPhotoGrid(id);
+          dirtyIds.add(id);
+          autoSync();
+        }
+      }).catch(() => {});
+    };
+    r.readAsDataURL(f);
+  });
+  input.value = '';
+}
+
+function refreshPhotoGrid(id) {
+  const grid = document.getElementById('pg-' + id);
+  if (!grid) return;
+  const mPh = photos[id] || [];
+  const items = mPh.map((src,i) => `<div class="photo-thumb-wrap">
+    <img src="${src}" onclick="openLightbox('${src.replace(/'/g,"\\'").replace(/\n/g,'')}')" alt="" onerror="this.style.opacity='.3'">
+    <button class="photo-del" onclick="deletePhoto(${id},${i});event.stopPropagation()">✕</button>
+  </div>`).join('');
+  grid.innerHTML = items + `<div>
+    <div class="photo-add-btn" onclick="document.getElementById('pPhoto${id}').click()">📷 Foto</div>
+  </div>
+  <input type="file" id="pPhoto${id}" accept="image/*" multiple onchange="handleCardPhotos(this,${id})" style="display:none">`;
+  // Update avatar
+  const avatar = document.querySelector(`#card-${id} .mc-avatar`);
+  if (avatar && mPh.length) {
+    avatar.innerHTML = `<img src="${mPh[0]}" alt="" onerror="this.style.display='none'">`;
+  }
+}
+
+function handleModalPhotos(input) {
+  Array.from(input.files).forEach(f => {
+    const r = new FileReader();
+    r.onload = e => { pendingPhotos.push(e.target.result); renderModalPreviews(); };
+    r.readAsDataURL(f);
+  });
+  input.value = '';
+}
+function renderModalPreviews() {
+  document.getElementById('modalPhotoPreview').innerHTML = pendingPhotos.map((src,i) =>
+    `<div class="photo-preview-item"><img src="${src}"><button class="del-pp" onclick="removePP(${i})">✕</button></div>`
+  ).join('');
+}
+function removePP(i) { pendingPhotos.splice(i,1); renderModalPreviews(); }
+
+function openLightbox(src)  { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox()    { document.getElementById('lightbox').classList.remove('open'); }
+
+function deletePhoto(id, idx) {
+  id = Number(id);
+  if (!photos[id]) return;
+  photos[id].splice(idx, 1);
+  savePhotos();
+  refreshPhotoGrid(id);
+  const avatar = document.querySelector(`#card-${id} .mc-avatar`);
+  if (avatar) {
+    const mPh = photos[id] || [], biz = (merchants.find(x=>x.id===id)||{}).business||'';
+    avatar.innerHTML = mPh.length
+      ? `<img src="${mPh[0]}" alt="" onerror="this.style.display='none'">`
+      : `<span>${BIZ_EMOJI[biz]||'📌'}</span>`;
+  }
+  // Sync setelah foto dihapus
+  dirtyIds.add(id);
+  autoSync();
+}
+
+// ════════════════════════════════════════════════════
+//  PHOTO UPLOAD — SUPABASE ONLY
+// ════════════════════════════════════════════════════
+async function uploadPhoto(base64, mid, idx) {
+  if (!base64 || base64.startsWith('http')) return base64;
+  if (!sbCfg.url || !sbCfg.key) return base64;
+  return await uploadPhotoToSupabase(base64, mid, idx);
+}
+
+async function uploadPhotoToSupabase(base64, mid, idx) {
+  try {
+    // Validasi format config
+    const baseUrl = sbCfg.url.replace(/\/$/, '');
+    if (!baseUrl.includes('supabase.co') && !baseUrl.includes('supabase.in')) {
+      showSyncBar('⚠️ URL Supabase tidak valid. Format: https://xxx.supabase.co', 'error');
+      return base64;
+    }
+
+    const mm = base64.match(/data:([^;]+);base64,(.+)/s);
+    if (!mm) { showSyncBar('⚠️ Format foto tidak valid.', 'error'); return base64; }
+
+    const mimeType = mm[1];
+    const ext = mimeType.split('/')[1]?.replace('jpeg','jpg') || 'jpg';
+    // Path aman: tanpa karakter khusus
+    const path = `gv/merchant_${mid}/foto_${idx}_${Date.now()}.${ext}`;
+
+    // Konversi base64 → binary blob
+    let blob;
+    try {
+      const binaryStr = atob(mm[2]);
+      const arr = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) arr[i] = binaryStr.charCodeAt(i);
+      blob = new Blob([arr], { type: mimeType });
+    } catch(convErr) {
+      showSyncBar('⚠️ Gagal konversi foto: ' + convErr.message, 'error');
+      return base64;
+    }
+
+    // Batasi ukuran file (5MB)
+    if (blob.size > 5 * 1024 * 1024) {
+      showSyncBar('⚠️ Foto terlalu besar (maks 5MB). Kompres dulu.', 'error');
+      return base64;
+    }
+
+    showSyncBar('☁️ Mengupload foto ke Supabase...', 'loading');
+
+    const uploadUrl = `${baseUrl}/storage/v1/object/merchant-photos/${path}`;
+    const res = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${sbCfg.key}`,
+        'apikey': sbCfg.key,
+        'Content-Type': mimeType,
+        'x-upsert': 'true'
+      },
+      body: blob
+    });
+
+    if (!res.ok) {
+      // Baca body error dari Supabase untuk pesan yang jelas
+      let errDetail = `HTTP ${res.status}`;
+      try {
+        const errBody = await res.json();
+        errDetail = errBody.message || errBody.error || errBody.msg || errDetail;
+        // Error umum Supabase dan solusinya
+        if (res.status === 400) errDetail = 'Bad request — cek nama bucket (harus "merchant-photos") dan path.';
+        if (res.status === 401) errDetail = 'Unauthorized — API Key salah atau sudah expired.';
+        if (res.status === 403) errDetail = 'Forbidden — aktifkan RLS policy atau set bucket ke Public.';
+        if (res.status === 404) errDetail = 'Bucket "merchant-photos" tidak ditemukan — buat dulu di Supabase Storage.';
+        if (res.status === 413) errDetail = 'Foto terlalu besar — kompres dulu atau naikkan limit di Supabase.';
+      } catch(_) {}
+      console.error('Supabase upload error:', res.status, errDetail);
+      showSyncBar(`❌ Upload gagal: ${errDetail}`, 'error');
+      return base64;
+    }
+
+    const publicUrl = `${baseUrl}/storage/v1/object/public/merchant-photos/${path}`;
+    showSyncBar('✅ Foto berhasil diupload ke Supabase!');
+    console.log('✅ Supabase upload OK:', publicUrl);
+    return publicUrl;
+
+  } catch(e) {
+    console.error('Supabase upload exception:', e);
+    const msg = e.message || String(e);
+    if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
+      showSyncBar('❌ Tidak bisa konek ke Supabase — periksa URL dan koneksi internet.', 'error');
+    } else {
+      showSyncBar('❌ Upload error: ' + msg, 'error');
+    }
+    return base64;
+  }
+}
+
+async function uploadPhotosBackground(id, localPhotos) {
+  id = Number(id);
+  const uploaded = [];
+  for (let i = 0; i < localPhotos.length; i++) {
+    const src = await uploadPhoto(localPhotos[i], id, i);
+    uploaded.push(src);
+  }
+  // Gabung foto lama (yang sudah ada sebelumnya) dengan yang baru
+  const existing = (photos[id] || []).filter((p, i) => i >= localPhotos.length);
+  photos[id] = [...uploaded, ...existing];
+  savePhotos();
+  if (currentPage === 'list') renderList();
+  const okCount = uploaded.filter(u => u && u.startsWith('http')).length;
+  if (okCount) showSyncBar(`✅ ${okCount} foto terupload ke Supabase!`);
+  // Selalu sync ulang setelah upload selesai agar URL foto masuk ke Sheets
+  dirtyIds.add(id);
+  autoSync();
+}
+
+// ════════════════════════════════════════════════════
+//  MERCHANT CRUD
+// ════════════════════════════════════════════════════
+function toggleExpand(id) {
+  id = Number(id);
+  const expDiv = document.getElementById('exp-' + id);
+  if (!expDiv) { renderList(); return; }
+
+  if (expandedId === id) {
+    // Close
+    expDiv.classList.remove('open');
+    expandedId = null;
+  } else {
+    // Close previous
+    if (expandedId !== null) {
+      const prev = document.getElementById('exp-' + expandedId);
+      if (prev) prev.classList.remove('open');
+    }
+    expandedId = id;
+    expDiv.classList.add('open');
+    setTimeout(() => {
+      const card = document.getElementById('card-' + id);
+      if (card) card.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }, 60);
+  }
+}
+function updateField(id, f, v) {
+  const m = merchants.find(x => Number(x.id) === Number(id));
+  if (m) m[f] = v;
+}
+function saveCard(id) {
+  dirtyIds.add(Number(id));
+  saveData();
+  showToast('💾 Tersimpan!');
+  renderList();
+  autoSync(); // auto-sync setiap klik Simpan
+}
+
+function openAddModal()   { document.getElementById('addModal').classList.add('open'); }
+function closeAddModal()  { document.getElementById('addModal').classList.remove('open'); }
+document.getElementById('addModal').addEventListener('click', function(e) { if(e.target===this) closeAddModal(); });
+function toggleChk(el) { el.classList.toggle('checked'); }
+
+async function addMerchant() {
+  const nama = document.getElementById('newNama').value.trim();
+  if (!nama) { showToast('⚠️ Nama merchant wajib!'); return; }
+  const id = nextId++;
+  const m = {
+    id, nama,
+    business:    document.getElementById('newBiz').value,
+    kawasan:     document.getElementById('newKawasan').value,
+    mandiri_rek: document.getElementById('chk-m-rek').classList.contains('checked') ? 'V' : '',
+    mandiri_edc: document.getElementById('chk-m-edc').classList.contains('checked') ? 'V' : '',
+    mandiri_qr:  document.getElementById('chk-m-qr').classList.contains('checked')  ? 'V' : '',
+    bank_lain_edc: document.getElementById('chk-b-edc').classList.contains('checked') ? 'V' : '',
+    bank_lain_qr:  document.getElementById('chk-b-qr').classList.contains('checked')  ? 'V' : '',
+    visit:       document.getElementById('newVisit').value,
+    hasil_visit: document.getElementById('newHasil').value.trim(),
+    keterangan:  document.getElementById('newKet').value.trim(),
+  };
+  const localPhotos = [...pendingPhotos];
+  if (localPhotos.length) photos[id] = [...localPhotos];
+  merchants.unshift(m);
+  dirtyIds.add(id);
+  saveData(); savePhotos();
+  closeAddModal();
+  showToast('✅ Merchant ditambahkan!');
+  ['newNama','newHasil','newKet'].forEach(i => document.getElementById(i).value = '');
+  document.getElementById('newVisit').value = '';
+  ['chk-m-rek','chk-m-edc','chk-m-qr','chk-b-edc','chk-b-qr'].forEach(i => document.getElementById(i).classList.remove('checked'));
+  pendingPhotos = []; renderModalPreviews();
+  buildBizChips();
+  if (currentPage === 'list') renderList();
+  updateDenahCounts(); renderKawCards(); updateStats(merchants);
+  if (localPhotos.length) {
+    // Ada foto: upload dulu ke Supabase, lalu sync (dengan URL http)
+    // uploadPhotosBackground sudah panggil autoSync() setelah selesai
+    uploadPhotosBackground(id, localPhotos);
+    // Tetap sync data merchant sekarang (tanpa URL foto, akan diupdate setelah upload)
+    autoSync();
+  } else {
+    // Tidak ada foto, langsung sync
+    autoSync();
+  }
+}
+
+function openEditModal(id) {
+  id = Number(id);
+  const m = merchants.find(x => Number(x.id) === id); if (!m) return;
+  document.getElementById('editId').value    = id;
+  document.getElementById('editNama').value  = m.nama || '';
+  document.getElementById('editBiz').value   = m.business || 'F&B';
+  document.getElementById('editKawasan').value = m.kawasan || 'A';
+  document.getElementById('editVisit').value   = m.visit || '';
+  document.getElementById('editHasil').value   = m.hasil_visit || '';
+  document.getElementById('editKet').value     = m.keterangan || '';
+  const cm = {'echk-m-rek':m.mandiri_rek,'echk-m-edc':m.mandiri_edc,'echk-m-qr':m.mandiri_qr,'echk-b-edc':m.bank_lain_edc,'echk-b-qr':m.bank_lain_qr};
+  Object.entries(cm).forEach(([elId,val]) => {
+    const el = document.getElementById(elId);
+    if (el) { val ? el.classList.add('checked') : el.classList.remove('checked'); }
+  });
+  document.getElementById('editModal').classList.add('open');
+}
+function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
+document.getElementById('editModal').addEventListener('click', function(e) { if(e.target===this) closeEditModal(); });
+
+function saveEditMerchant() {
+  const id = parseInt(document.getElementById('editId').value);
+  const nama = document.getElementById('editNama').value.trim();
+  if (!nama) { showToast('⚠️ Nama merchant wajib!'); return; }
+  const m = merchants.find(x => Number(x.id) === id); if (!m) return;
+  m.nama     = nama;
+  m.business = document.getElementById('editBiz').value;
+  m.kawasan  = document.getElementById('editKawasan').value;
+  m.mandiri_rek = document.getElementById('echk-m-rek').classList.contains('checked') ? 'V' : '';
+  m.mandiri_edc = document.getElementById('echk-m-edc').classList.contains('checked') ? 'V' : '';
+  m.mandiri_qr  = document.getElementById('echk-m-qr').classList.contains('checked')  ? 'V' : '';
+  m.bank_lain_edc = document.getElementById('echk-b-edc').classList.contains('checked') ? 'V' : '';
+  m.bank_lain_qr  = document.getElementById('echk-b-qr').classList.contains('checked')  ? 'V' : '';
+  m.visit      = document.getElementById('editVisit').value;
+  m.hasil_visit= document.getElementById('editHasil').value.trim();
+  m.keterangan = document.getElementById('editKet').value.trim();
+  dirtyIds.add(id);
+  saveData(); closeEditModal(); renderList(); updateDenahCounts(); renderKawCards(); updateStats(merchants);
+  showToast('✅ Merchant diperbarui!');
+  autoSync(); // auto-sync setelah edit
+}
+
+let pendingDeleteId = null;
+function promptDelete(id, nama) {
+  pendingDeleteId = Number(id);
+  document.getElementById('confirmMsg').textContent = `Yakin hapus "${nama}"? Data tidak bisa dikembalikan.`;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+function closeConfirm()  { document.getElementById('confirmOverlay').classList.remove('open'); pendingDeleteId = null; }
+async function confirmDelete() {
+  if (!pendingDeleteId) return;
+  const id = pendingDeleteId; closeConfirm();
+  merchants = merchants.filter(m => Number(m.id) !== id);
+  delete photos[id];
+  dirtyIds.delete(id); // hapus dari dirty list agar tidak ter-upsert
+  saveData(); savePhotos(); expandedId = null;
+  renderList(); updateDenahCounts(); renderKawCards(); updateStats(merchants);
+  showToast('🗑️ Merchant dihapus');
+  // Sync delete ke Sheets
+  const url = localStorage.getItem('gv_script_url') || cfg.scriptUrl;
+  if (url) {
+    cfg.scriptUrl = url;
+    try {
+      setSyncState('syncing');
+      showSyncBar('🔄 Menghapus dari Sheets...', 'loading');
+      await apiCall({ action: 'delete', id });
+      setSyncState('online');
+      showSyncBar('✅ Berhasil dihapus dari Sheets!');
+    } catch(e) {
+      setSyncState('offline');
+      showSyncBar('❌ Gagal hapus dari Sheets: ' + (e.message || String(e)), 'error');
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════════════
+function switchPage(page, kaw, btn) {
+  currentPage = page; activeKawasan = kaw;
+
+  // Always close filter panel when switching pages
+  const fp = document.getElementById('filterPanel');
+  if (fp) fp.classList.remove('open');
+
+  // Sync mobile nav active state
+  document.querySelectorAll('.nav-btn').forEach(t => t.classList.remove('active'));
+  // Sync desktop nav active state
+  document.querySelectorAll('.desktop-nav-btn').forEach(t => t.classList.remove('active'));
+
+  // Activate matching buttons
+  const idMap = { dashboard: ['navDash','deskNavDash'], list: ['navList','deskNavList'] };
+  if (btn) btn.classList.add('active');
+  if (idMap[page]) {
+    idMap[page].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el !== btn) el.classList.add('active');
+    });
+  }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+
+  const sb = document.getElementById('searchBarEl');
+  const qt = document.getElementById('kawQuickTabs');
+  const ss = document.getElementById('statsStrip');
+  sb.style.display = page === 'list' ? 'flex'  : 'none';
+  qt.style.display = page === 'list' ? 'flex'  : 'none';
+  ss.style.display = page === 'list' ? 'grid'  : 'none';
+  if (page === 'list') { renderList(); }
+  else { updateDenahCounts(); renderKawCards(); updateStats(merchants); }
+}
+
+function openFilterPage() {
+  // Switch to list if not already there
+  if (currentPage !== 'list') {
+    switchPage('list','ALL',document.getElementById('navList'));
+    // After switchPage, filter is closed — open it
+    setTimeout(() => {
+      const fp = document.getElementById('filterPanel');
+      if (fp) fp.classList.add('open');
+    }, 50);
+    return;
+  }
+  // Toggle filter panel
+  const fp = document.getElementById('filterPanel');
+  if (fp) fp.classList.toggle('open');
+  // Sync desktop nav filter button active
+  const dfi = document.getElementById('deskNavFilter');
+  if (dfi) dfi.classList.toggle('active', fp && fp.classList.contains('open'));
+}
+
+function setKawTab(el, kaw) {
+  document.querySelectorAll('.kaw-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  activeKawasan = kaw; expandedId = null;
+  renderList();
+}
+
+function goKawasan(k) {
+  activeKawasan = k; currentPage = 'list';
+  // Close filter
+  const fp = document.getElementById('filterPanel');
+  if (fp) fp.classList.remove('open');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-list').classList.add('active');
+  // Sync both navs
+  document.querySelectorAll('.nav-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.desktop-nav-btn').forEach(t => t.classList.remove('active'));
+  const ml = document.getElementById('navList'); if (ml) ml.classList.add('active');
+  const dl = document.getElementById('deskNavList'); if (dl) dl.classList.add('active');
+  document.getElementById('searchBarEl').style.display  = 'flex';
+  document.getElementById('kawQuickTabs').style.display = 'flex';
+  document.getElementById('statsStrip').style.display   = 'grid';
+  document.querySelectorAll('.kaw-tab').forEach(t => {
+    t.classList.remove('active');
+    if (t.textContent.trim() === 'Kaw ' + k) t.classList.add('active');
+  });
+  renderList(); window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ════════════════════════════════════════════════════
+//  FILTERS
+// ════════════════════════════════════════════════════
+function buildBizChips() {
+  const types = [...new Set(merchants.map(m => m.business))].sort();
+  document.getElementById('bizChips').innerHTML =
+    `<div class="chip active" onclick="toggleBizFilter(this,'')">Semua</div>` +
+    types.map(b => `<div class="chip" onclick="toggleBizFilter(this,'${b}')">${BIZ_EMOJI[b]||''} ${b}</div>`).join('');
+}
+function toggleBizFilter(el, val) {
+  document.querySelectorAll('#bizChips .chip').forEach(c => c.classList.remove('active'));
+  filterBiz = filterBiz === val ? '' : val;
+  if (filterBiz) el.classList.add('active');
+  else document.querySelector('#bizChips .chip').classList.add('active');
+  renderList();
+}
+function toggleVisitFilter(el, val) {
+  document.querySelectorAll('#visitChips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active'); filterVisit = val; renderList();
+}
+function applyFilters() {
+  filterHasil   = document.getElementById('hasilFilter').value;
+  filterMandiri = document.getElementById('mandiriFilter').value;
+  renderList();
+}
+function toggleFilter() {
+  const btn = document.getElementById('filterToggleBtn');
+  const fp  = document.getElementById('filterPanel');
+  fp.classList.toggle('open');
+  btn.classList.toggle('active', fp.classList.contains('open'));
+}
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchQ = this.value; expandedId = null; renderList();
+});
+
+// ════════════════════════════════════════════════════
+//  SYNC — GOOGLE SHEETS
+// ════════════════════════════════════════════════════
+function setSyncState(s) {
+  const d = document.getElementById('syncDot');
+  d.className = 'sync-dot' + (s==='offline'?' offline' : s==='syncing'?' syncing' : '');
+}
+function showSyncBar(msg, type='') {
+  const b = document.getElementById('syncBar');
+  b.textContent = msg;
+  b.className = 'sync-bar show' + (type ? ' ' + type : '');
+  if (type !== 'loading') setTimeout(() => b.classList.remove('show'), 4000);
+}
+
+// Helper: build merchant payload (type-safe)
+function buildPayload(list) {
+  return list.map(m => ({
+    id:           String(m.id),
+    nama:         m.nama         || '',
+    business:     m.business     || '',
+    kawasan:      m.kawasan      || '',
+    mandiri_rek:  m.mandiri_rek  || '',
+    mandiri_edc:  m.mandiri_edc  || '',
+    mandiri_qr:   m.mandiri_qr   || '',
+    bank_lain_edc:m.bank_lain_edc|| '',
+    bank_lain_qr: m.bank_lain_qr || '',
+    visit:        m.visit        || '',
+    hasil_visit:  m.hasil_visit  || '',
+    keterangan:   m.keterangan   || '',
+    photos:       (photos[m.id] || photos[String(m.id)] || [])
+                    .filter(p => typeof p === 'string' && p.startsWith('http'))
+                    .join('|'),
+    updated_at:   new Date().toISOString()
+  }));
+}
+
+async function apiCall(payload) {
+  if (!cfg.scriptUrl) throw new Error('Script URL belum diatur. Buka Setup → Apps Script.');
+  let res;
+  try {
+    res = await fetch(cfg.scriptUrl, {
+      method:  'POST',
+      body:    JSON.stringify(payload),
+      headers: { 'Content-Type': 'text/plain' },
+      redirect:'follow'
+    });
+  } catch(fetchErr) {
+    console.error('Fetch error:', fetchErr);
+    throw new Error('Tidak dapat terhubung ke server. Cek koneksi internet dan URL Apps Script.');
+  }
+  if (!res.ok) {
+    throw new Error(`Server error ${res.status}: ${res.statusText || 'cek URL Apps Script'}`);
+  }
+  const text = await res.text();
+  if (!text || !text.trim()) throw new Error('Respons kosong dari server. Re-deploy Apps Script.');
+  // Deteksi jika respons adalah HTML (bukan JSON) — tanda redirect ke halaman login
+  if (text.trim().startsWith('<')) {
+    throw new Error('Apps Script mengembalikan HTML bukan JSON. Pastikan deployment sudah "Anyone" (bukan pribadi) dan URL benar.');
+  }
+  let json;
+  try {
+    json = JSON.parse(text);
+  } catch(parseErr) {
+    console.error('Parse error, raw response:', text.substring(0, 200));
+    throw new Error('Respons dari Apps Script tidak valid (bukan JSON). Coba re-deploy.');
+  }
+  if (json && json.error) throw new Error(json.error);
+  return json;
+}
+
+// ── Auto-sync helper: dipanggil setelah setiap operasi CRUD ──
+let pendingSync = false;
+function autoSync() {
+  // Hanya sync jika ada URL yang sudah dikonfigurasi user di localStorage
+  const url = localStorage.getItem('gv_script_url');
+  if (!url) return; // belum setup, skip tanpa error
+  cfg.scriptUrl = url;
+  if (syncing) { pendingSync = true; return; }
+  syncNow();
+}
+
+async function syncNow() {
+  if (syncing) return;
+  
+  syncing = true; setSyncState('syncing');
+  const hasDirty = dirtyIds.size > 0;
+  showSyncBar(`🔄 Menyinkronkan${hasDirty ? ` ${dirtyIds.size} data` : ' semua data'}...`, 'loading');
+  document.getElementById('syncBtn').disabled = true;
+  try {
+    const customUrl = localStorage.getItem('gv_script_url');
+    if (customUrl) cfg.scriptUrl = customUrl;
+
+    if (!cfg.scriptUrl) throw new Error('Script URL belum diatur. Buka Setup → Apps Script.');
+
+    // STEP 1: PUSH data yang berubah (jika ada)
+    if (hasDirty) {
+      const snapshotDirty = new Set([...dirtyIds].map(String));
+      const toSync = merchants.filter(m => snapshotDirty.has(String(m.id)));
+
+      let res;
+      try {
+        res = await apiCall({ action: 'upsert', merchants: buildPayload(toSync) });
+      } catch(upsertErr) {
+        const msg = (upsertErr.message || '').toLowerCase();
+        if (msg.includes('unknown') || msg.includes('invalid') || msg.includes('respons tidak valid')) {
+          console.warn('⚠️ upsert tidak didukung Apps Script, fallback ke save penuh...');
+          showSyncBar('🔄 Kompatibilitas: sync penuh...', 'loading');
+          res = await apiCall({ action: 'save', merchants: buildPayload(merchants) });
+        } else {
+          throw upsertErr;
+        }
+      }
+
+      snapshotDirty.forEach(id => dirtyIds.delete(id));
+      const jumlah = res.saved ?? toSync.length;
+      showSyncBar(`🔄 Pushed ${jumlah} data, pulling updates...`, 'loading');
+    }
+
+    // STEP 2: PULL data terbaru dari Sheets (untuk sync dari device lain)
+    const res = await fetch(cfg.scriptUrl + '?_ts=' + Date.now());
+    let json;
+    try { json = await res.json(); }
+    catch { throw new Error('Respons dari Sheets bukan JSON. Coba re-deploy Apps Script.'); }
+    
+    if (json.error) throw new Error(json.error);
+    
+    if (json.merchants && json.merchants.length) {
+      json.merchants.forEach(m => {
+        m.id = Number(m.id) || m.id;
+        if (m.photos) {
+          const urls = m.photos.split('|').filter(Boolean);
+          const local = (photos[m.id] || photos[String(m.id)] || []).filter(p => p.startsWith('data:'));
+          if (urls.length || local.length) photos[m.id] = [...urls, ...local];
+        }
+        delete m.photos;
+      });
+      merchants = json.merchants;
+      nextId = Math.max(...merchants.map(m => Number(m.id)||0), 299) + 1;
+      dirtyIds.clear();
+      saveData(); savePhotos(); buildBizChips();
+      renderList(); updateDenahCounts(); renderKawCards(); updateStats(merchants);
+      setSyncState('online');
+      showSyncBar(`✅ Sync lengkap! ${merchants.length} merchant tersinkron.`);
+    } else {
+      setSyncState('online');
+      showSyncBar(`✅ Sync selesai!`, 'success');
+    }
+  } catch(e) {
+    setSyncState('offline');
+    console.error('❌ Sync error:', e.message, e);
+    let msg = e.message || String(e);
+    if (!msg || msg === 'undefined') msg = 'Gagal terhubung ke Apps Script. Periksa URL dan koneksi.';
+    showSyncBar('❌ ' + msg, 'error');
+  } finally {
+    syncing = false;
+    document.getElementById('syncBtn').disabled = false;
+    if (pendingSync && dirtyIds.size > 0) {
+      pendingSync = false;
+      setTimeout(() => syncNow(), 400);
+    } else {
+      pendingSync = false;
+    }
+  }
+}
+
+async function syncAll() {
+  if (syncing) return;
+  syncing = true; setSyncState('syncing');
+  showSyncBar('🔄 Full sync semua data ke Sheets...', 'loading');
+  document.getElementById('syncBtn').disabled = true;
+  try {
+    const customUrl = localStorage.getItem('gv_script_url');
+    if (customUrl) cfg.scriptUrl = customUrl;
+    const res = await apiCall({ action: 'save', merchants: buildPayload(merchants) });
+    dirtyIds.clear(); setSyncState('online');
+    showSyncBar(`✅ Full sync selesai! ${res.saved ?? merchants.length} merchant tersimpan.`);
+  } catch(e) {
+    setSyncState('offline');
+    showSyncBar('❌ Sync gagal: ' + (e.message || String(e)), 'error');
+  } finally {
+    syncing = false;
+    document.getElementById('syncBtn').disabled = false;
+    pendingSync = false;
+  }
+}
+
+async function pullFromSheets() {
+  setSyncState('syncing'); showSyncBar('⬇️ Mengambil data dari Sheets...', 'loading');
+  try {
+    const res  = await fetch(cfg.scriptUrl + '?_ts=' + Date.now());
+    let json;
+    try { json = await res.json(); }
+    catch { throw new Error('Respons dari Sheets bukan JSON. Coba re-deploy Apps Script.'); }
+    if (json.error) throw new Error(json.error);
+    if (json.merchants && json.merchants.length) {
+      json.merchants.forEach(m => {
+        // normalise id to number for consistency
+        m.id = Number(m.id) || m.id;
+        if (m.photos) {
+          const urls  = m.photos.split('|').filter(Boolean);
+          const local = (photos[m.id] || photos[String(m.id)] || []).filter(p => p.startsWith('data:'));
+          if (urls.length || local.length) photos[m.id] = [...urls, ...local];
+        }
+        delete m.photos;
+      });
+      merchants = json.merchants;
+      nextId = Math.max(...merchants.map(m => Number(m.id)||0), 299) + 1;
+      dirtyIds.clear();
+      saveData(); savePhotos(); buildBizChips();
+      renderList(); updateDenahCounts(); renderKawCards(); updateStats(merchants);
+      setSyncState('online'); showSyncBar(`✅ Berhasil! ${merchants.length} merchant dipull dari Sheets.`);
+      closeSetupModal();
+    } else { setSyncState('offline'); showSyncBar('ℹ️ Sheets kosong atau belum ada data.', 'error'); }
+  } catch(e) { setSyncState('offline'); showSyncBar('❌ Pull gagal: ' + (e.message || String(e)), 'error'); }
+}
+
+async function testConn() {
+  showSyncBar('🔌 Testing koneksi...', 'loading');
+  try {
+    const res = await fetch(cfg.scriptUrl + '?_ts=' + Date.now(), { signal:AbortSignal.timeout(10000) });
+    await res.json();
+    showSyncBar('✅ Koneksi berhasil! Apps Script aktif.'); setSyncState('online');
+  } catch(e) { showSyncBar('❌ Gagal: ' + e.message, 'error'); setSyncState('offline'); }
+}
+
+// Setup modal
+function openSetupModal() {
+  loadSbCfg();
+  document.getElementById('sbUrl').value = sbCfg.url || '';
+  document.getElementById('sbKey').value = sbCfg.key || '';
+  updateSbBadge();
+  document.getElementById('setupModal').classList.add('open');
+}
+function closeSetupModal() { document.getElementById('setupModal').classList.remove('open'); }
+document.getElementById('setupModal').addEventListener('click', function(e) { if(e.target===this) closeSetupModal(); });
+
+function copyScript() {
+  const code = document.getElementById('appsScriptCode').textContent;
+  navigator.clipboard.writeText(code)
+    .then(() => showToast('✅ Kode disalin!'))
+    .catch(() => showToast('Salin manual dari kotak kode'));
+}
+
+// ════════════════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ════════════════════════════════════════════════════
+//  BOOTSTRAP
+// ════════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
